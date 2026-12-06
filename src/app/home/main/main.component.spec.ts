@@ -1,9 +1,9 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
-import { HttpClient, provideHttpClient, withFetch } from '@angular/common/http';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { provideHttpClient, withFetch } from '@angular/common/http';
 import { ReactiveFormsModule } from '@angular/forms';
 
-import { TranslateModule, TranslateLoader, TranslateService } from '@ngx-translate/core';
-import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { FontAwesomeModule, FaIconLibrary } from '@fortawesome/angular-fontawesome';
 import { LazyLoadImageModule } from 'ng-lazyload-image';
 import { GalleryModule } from '@ks89/angular-modal-gallery';
@@ -37,18 +37,15 @@ import {
   faDownload,
 } from '@fortawesome/free-solid-svg-icons';
 import { faGithub } from '@fortawesome/free-brands-svg-icons';
-
-export function HttpLoaderFactory(http: HttpClient) {
-  return new TranslateHttpLoader(http, 'assets/i18n/', '.json');
-}
+import { provideTestTranslations } from '../../../testing/translate-testing';
 
 describe('MainComponent', () => {
   let component: MainComponent;
   let fixture: ComponentFixture<MainComponent>;
   let translate: TranslateService;
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       declarations: [
         HeaderComponent,
         AboutComponent,
@@ -59,21 +56,20 @@ describe('MainComponent', () => {
         VersionsComponent,
         OrderComponent,
       ],
+      schemas: [NO_ERRORS_SCHEMA],
       imports: [
         FontAwesomeModule,
         ReactiveFormsModule,
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useFactory: HttpLoaderFactory,
-            deps: [HttpClient],
-          },
-        }),
+        TranslatePipe,
         LazyLoadImageModule,
         GalleryModule,
         ShareButtons,
       ],
-      providers: [TranslateService, provideHttpClient(withFetch())],
+      providers: [
+        TranslateService,
+        provideTestTranslations(),
+        provideHttpClient(withFetch()),
+      ],
     }).compileComponents();
 
     const library = TestBed.inject(FaIconLibrary);
@@ -95,7 +91,7 @@ describe('MainComponent', () => {
       faChevronDown,
       faDownload,
     );
-  }));
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(MainComponent);

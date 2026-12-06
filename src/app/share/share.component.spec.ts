@@ -1,10 +1,10 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
-import { HttpClient, provideHttpClient, withFetch } from '@angular/common/http';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { provideHttpClient, withFetch } from '@angular/common/http';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
 
-import { TranslateModule, TranslateLoader, TranslateService } from '@ngx-translate/core';
-import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 import { LazyLoadImageModule } from 'ng-lazyload-image';
 import { ShareButtons } from 'ngx-sharebuttons/buttons';
@@ -13,28 +13,20 @@ import { shareIcons } from 'ngx-sharebuttons/icons';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 
 import { ShareComponent } from './share.component';
-
-export function HttpLoaderFactory(http: HttpClient) {
-  return new TranslateHttpLoader(http, 'assets/i18n/', '.json');
-}
+import { provideTestTranslations } from '../../testing/translate-testing';
 
 describe('ShareComponent', () => {
   let component: ShareComponent;
   let fixture: ComponentFixture<ShareComponent>;
   let translate: TranslateService;
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       declarations: [ShareComponent],
+      schemas: [NO_ERRORS_SCHEMA],
       imports: [
         ReactiveFormsModule,
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useFactory: HttpLoaderFactory,
-            deps: [HttpClient],
-          },
-        }),
+        TranslatePipe,
         LazyLoadImageModule,
         FontAwesomeModule,
         ShareButtons,
@@ -43,15 +35,16 @@ describe('ShareComponent', () => {
         {
           provide: MatDialogRef,
           useValue: {
-            close: jasmine.createSpy('close'), // or jest.fn() if using Jest
+            close: vi.fn().mockName('close'), // or jest.fn() if using Jest
           },
         },
         TranslateService,
+        provideTestTranslations(),
         provideHttpClient(withFetch()),
         provideShareButtonsOptions(shareIcons()),
       ],
     }).compileComponents();
-  }));
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(ShareComponent);

@@ -1,41 +1,37 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
-import { HttpClient, provideHttpClient, withFetch } from '@angular/common/http';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { provideHttpClient, withFetch } from '@angular/common/http';
 
-import { TranslateModule, TranslateLoader, TranslateService } from '@ngx-translate/core';
-import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 import { OrderComponent } from './order.component';
 import { FontAwesomeModule, FaIconLibrary } from '@fortawesome/angular-fontawesome';
 import { faExternalLinkAlt } from '@fortawesome/free-solid-svg-icons';
-
-export function HttpLoaderFactory(http: HttpClient) {
-  return new TranslateHttpLoader(http, 'assets/i18n/', '.json');
-}
+import { provideTestTranslations } from '../../../testing/translate-testing';
 
 describe('OrderComponent', () => {
   let component: OrderComponent;
   let fixture: ComponentFixture<OrderComponent>;
   let translate: TranslateService;
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       declarations: [OrderComponent],
+      schemas: [NO_ERRORS_SCHEMA],
       imports: [
         FontAwesomeModule,
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useFactory: HttpLoaderFactory,
-            deps: [HttpClient],
-          },
-        }),
+        TranslatePipe,
       ],
-      providers: [TranslateService, provideHttpClient(withFetch())],
+      providers: [
+        TranslateService,
+        provideTestTranslations(),
+        provideHttpClient(withFetch()),
+      ],
     }).compileComponents();
 
     const library = TestBed.inject(FaIconLibrary);
     library.addIcons(faExternalLinkAlt);
-  }));
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(OrderComponent);

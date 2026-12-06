@@ -4,7 +4,7 @@ import {
   withEventReplay,
   withNoIncrementalHydration,
 } from '@angular/platform-browser';
-import { importProvidersFrom, NgModule } from '@angular/core';
+import { NgModule } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatDividerModule } from '@angular/material/divider';
@@ -20,9 +20,9 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatDialogModule } from '@angular/material/dialog';
 import { RouterModule } from '@angular/router';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
-import { HttpClient, provideHttpClient, withFetch } from '@angular/common/http';
-import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
-import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { provideHttpClient, withFetch } from '@angular/common/http';
+import { TranslatePipe, provideTranslateService } from '@ngx-translate/core';
+import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { GalleryModule } from '@ks89/angular-modal-gallery';
@@ -51,8 +51,15 @@ import { ConsentDialogComponent } from './consent.dialog/consent.dialog.componen
 import { DocumentationComponent } from './home/documentation/documentation.component';
 import { NewsComponent } from './news/news.component';
 
-export function HttpLoaderFactory(http: HttpClient) {
-  return new TranslateHttpLoader(http, 'assets/i18n/', '.json');
+export function provideAppTranslations() {
+  return provideTranslateService({
+    loader: provideTranslateHttpLoader({
+      prefix: 'assets/i18n/',
+      suffix: '.json',
+    }),
+    fallbackLang: 'en',
+    lang: 'en',
+  });
 }
 
 @NgModule({
@@ -100,25 +107,11 @@ export function HttpLoaderFactory(http: HttpClient) {
     MatToolbarModule,
     MatMenuModule,
     RouterModule,
-    TranslateModule.forRoot({
-      loader: {
-        provide: TranslateLoader,
-        useFactory: HttpLoaderFactory,
-        deps: [HttpClient],
-      },
-    }),
+    TranslatePipe,
   ],
   providers: [
     provideHttpClient(withFetch()),
-    importProvidersFrom(
-      TranslateModule.forRoot({
-        loader: {
-          provide: TranslateLoader,
-          useFactory: HttpLoaderFactory,
-          deps: [HttpClient],
-        },
-      }),
-    ),
+    provideAppTranslations(),
     provideClientHydration(withEventReplay(), withNoIncrementalHydration()),
     provideShareButtonsOptions(shareIcons()),
   ],

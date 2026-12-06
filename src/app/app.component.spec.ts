@@ -1,9 +1,8 @@
-import { TestBed, waitForAsync, ComponentFixture } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { HttpClient, provideHttpClient, withFetch } from '@angular/common/http';
+import { provideHttpClient, withFetch } from '@angular/common/http';
 
-import { TranslateModule, TranslateLoader, TranslateService } from '@ngx-translate/core';
-import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 import { AppComponent } from './app.component';
 import { ConsentDialogComponent } from './consent.dialog/consent.dialog.component';
@@ -16,35 +15,31 @@ import { ShareButtons } from 'ngx-sharebuttons/buttons';
 // Import icons used in child components
 import { faGithub } from '@fortawesome/free-brands-svg-icons';
 import { faCookie, faFileSignature, faShieldHalved } from '@fortawesome/free-solid-svg-icons';
-
-export function HttpLoaderFactory(http: HttpClient) {
-  return new TranslateHttpLoader(http, 'assets/i18n/', '.json');
-}
+import { provideTestTranslations } from '../testing/translate-testing';
 
 describe('AppComponent', () => {
   let translate: TranslateService;
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       declarations: [AppComponent, ConsentDialogComponent, ShareComponent, FooterComponent],
       imports: [
         AppRoutingModule,
         FontAwesomeModule,
         ShareButtons,
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useFactory: HttpLoaderFactory,
-            deps: [HttpClient],
-          },
-        }),
+        TranslatePipe,
       ],
-      providers: [TranslateService, provideHttpClient(withFetch()), provideRouter([])],
+      providers: [
+        TranslateService,
+        provideTestTranslations(),
+        provideHttpClient(withFetch()),
+        provideRouter([]),
+      ],
     }).compileComponents();
 
     const library = TestBed.inject(FaIconLibrary);
     library.addIcons(faGithub, faCookie, faFileSignature, faShieldHalved);
-  }));
+  });
 
   it('should create the app', () => {
     const fixture = TestBed.createComponent(AppComponent);
