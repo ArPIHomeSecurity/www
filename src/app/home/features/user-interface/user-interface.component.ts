@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { interval, Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-user-interface',
   templateUrl: './user-interface.component.html',
   styleUrls: ['./user-interface.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class UserInterfaceComponent {

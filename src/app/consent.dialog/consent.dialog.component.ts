@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, Output, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialogRef } from '@angular/material/dialog';
 
 declare let gtag: (...args: any[]) => void;
@@ -7,10 +7,11 @@ declare let gtag: (...args: any[]) => void;
   selector: 'app-consent-dialog',
   templateUrl: './consent.dialog.component.html',
   styleUrls: ['./consent.dialog.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class ConsentDialogComponent {
-  @Output() onClosed = new EventEmitter<void>();
+  @Output() closed = new EventEmitter<void>();
 
   constructor(public dialogRef: MatDialogRef<ConsentDialogComponent>) {}
 
@@ -26,6 +27,6 @@ export class ConsentDialogComponent {
       analytics_storage: state,
     });
 
-    this.onClosed.emit();
+    this.closed.emit();
   }
 }

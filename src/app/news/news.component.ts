@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 interface NewsItem {
   title: string; // translation id
@@ -12,6 +12,7 @@ interface NewsItem {
   selector: 'app-news',
   templateUrl: './news.component.html',
   styleUrls: ['./news.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class NewsComponent {
@@ -54,7 +55,7 @@ export class NewsComponent {
       title: 'arpi.news.06.title',
       image: 'assets/news/2026-09-12.webp',
       date: '2026-09-12',
-      content: 'arpi.news.06.content'
+      content: 'arpi.news.06.content',
     },
     // Add more news items as needed
   ];

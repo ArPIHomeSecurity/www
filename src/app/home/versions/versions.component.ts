@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { faChevronDown, faDownload } from '@fortawesome/free-solid-svg-icons';
 import {
   Image,
@@ -17,6 +17,7 @@ import {
   selector: 'app-versions',
   templateUrl: './versions.component.html',
   styleUrls: ['./versions.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class VersionsComponent implements OnInit {

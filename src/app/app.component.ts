@@ -1,4 +1,13 @@
-import { AfterViewInit, Component, ElementRef, ViewChild, OnDestroy, PLATFORM_ID, inject } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  ViewChild,
+  OnDestroy,
+  PLATFORM_ID,
+  inject,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { MatDialog } from '@angular/material/dialog';
@@ -15,11 +24,11 @@ import {
 import { ConsentDialogComponent } from './consent.dialog/consent.dialog.component';
 import { ShareComponent } from './share/share.component';
 
-
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class AppComponent implements AfterViewInit, OnDestroy {

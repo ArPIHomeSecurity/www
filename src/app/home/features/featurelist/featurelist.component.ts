@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   faLock,
   faUsers,
@@ -15,6 +15,7 @@ import {
   selector: 'app-featurelist',
   templateUrl: './featurelist.component.html',
   styleUrls: ['./featurelist.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class FeatureListComponent implements OnInit {

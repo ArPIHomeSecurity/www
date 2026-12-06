@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
+import { Component, Inject, OnInit, PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 
 import { Meta } from '@angular/platform-browser';
 import { StructuredDataService } from '../../shared/structured-data.service';
@@ -8,6 +8,7 @@ import { isPlatformServer } from '@angular/common';
   selector: 'app-main',
   templateUrl: './main.component.html',
   styleUrls: ['./main.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class MainComponent implements OnInit {
