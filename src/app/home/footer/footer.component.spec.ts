@@ -15,15 +15,8 @@ describe('FooterComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [
-        FontAwesomeModule,
-        TranslatePipe,
-      ],
-      providers: [
-        TranslateService,
-        provideTestTranslations(),
-        provideHttpClient(withFetch()),
-      ],
+      imports: [FontAwesomeModule, TranslatePipe],
+      providers: [TranslateService, provideTestTranslations(), provideHttpClient(withFetch())],
       declarations: [FooterComponent],
     }).compileComponents();
 

@@ -18,15 +18,8 @@ describe('OrderComponent', () => {
     await TestBed.configureTestingModule({
       declarations: [OrderComponent],
       schemas: [NO_ERRORS_SCHEMA],
-      imports: [
-        FontAwesomeModule,
-        TranslatePipe,
-      ],
-      providers: [
-        TranslateService,
-        provideTestTranslations(),
-        provideHttpClient(withFetch()),
-      ],
+      imports: [FontAwesomeModule, TranslatePipe],
+      providers: [TranslateService, provideTestTranslations(), provideHttpClient(withFetch())],
     }).compileComponents();
 
     const library = TestBed.inject(FaIconLibrary);

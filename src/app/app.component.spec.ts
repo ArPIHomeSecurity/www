@@ -23,12 +23,7 @@ describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [AppComponent, ConsentDialogComponent, ShareComponent, FooterComponent],
-      imports: [
-        AppRoutingModule,
-        FontAwesomeModule,
-        ShareButtons,
-        TranslatePipe,
-      ],
+      imports: [AppRoutingModule, FontAwesomeModule, ShareButtons, TranslatePipe],
       providers: [
         TranslateService,
         provideTestTranslations(),

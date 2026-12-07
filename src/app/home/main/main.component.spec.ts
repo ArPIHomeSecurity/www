@@ -65,11 +65,7 @@ describe('MainComponent', () => {
         GalleryModule,
         ShareButtons,
       ],
-      providers: [
-        TranslateService,
-        provideTestTranslations(),
-        provideHttpClient(withFetch()),
-      ],
+      providers: [TranslateService, provideTestTranslations(), provideHttpClient(withFetch())],
     }).compileComponents();
 
     const library = TestBed.inject(FaIconLibrary);

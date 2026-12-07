@@ -9,7 +9,7 @@ import { BreakpointObserver } from '@angular/cdk/layout';
   standalone: false,
 })
 export class TechnologiesComponent implements OnDestroy {
-  isLarge: boolean = true;
+  isLarge = true;
   breakpointSubscription: any;
   technologies = [
     {
@@ -53,7 +53,7 @@ export class TechnologiesComponent implements OnDestroy {
         {
           image: 'assets/logo/letsencrypt.svg',
           url: 'https://letsencrypt.org/',
-          text: "Let's Encrypt",
+          text: 'Let\'s Encrypt',
         },
         {
           image: 'assets/logo/socketio.svg',
@@ -96,7 +96,7 @@ export class TechnologiesComponent implements OnDestroy {
 
   constructor(private breakpointObserver: BreakpointObserver) {
     this.breakpointSubscription = this.breakpointObserver
-      .observe([`(min-width: 1101px)`])
+      .observe(['(min-width: 1101px)'])
       .subscribe(result => (this.isLarge = result.matches));
   }
 

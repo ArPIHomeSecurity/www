@@ -19,17 +19,8 @@ describe('VersionsComponent', () => {
     await TestBed.configureTestingModule({
       declarations: [VersionsComponent],
       schemas: [NO_ERRORS_SCHEMA],
-      imports: [
-        TranslatePipe,
-        GalleryModule,
-        FontAwesomeModule,
-        MatCardModule,
-      ],
-      providers: [
-        TranslateService,
-        provideTestTranslations(),
-        provideHttpClient(withFetch()),
-      ],
+      imports: [TranslatePipe, GalleryModule, FontAwesomeModule, MatCardModule],
+      providers: [TranslateService, provideTestTranslations(), provideHttpClient(withFetch())],
     }).compileComponents();
 
     const library = TestBed.inject(FaIconLibrary);

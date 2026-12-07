@@ -18,16 +18,8 @@ describe('ContactComponent', () => {
     await TestBed.configureTestingModule({
       declarations: [ContactComponent],
       schemas: [NO_ERRORS_SCHEMA],
-      imports: [
-        ReactiveFormsModule,
-        TranslatePipe,
-        LazyLoadImageModule,
-      ],
-      providers: [
-        TranslateService,
-        provideTestTranslations(),
-        provideHttpClient(withFetch()),
-      ],
+      imports: [ReactiveFormsModule, TranslatePipe, LazyLoadImageModule],
+      providers: [TranslateService, provideTestTranslations(), provideHttpClient(withFetch())],
     }).compileComponents();
   });
 

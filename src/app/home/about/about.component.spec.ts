@@ -16,15 +16,8 @@ describe('AboutComponent', () => {
     await TestBed.configureTestingModule({
       declarations: [AboutComponent],
       schemas: [NO_ERRORS_SCHEMA],
-      imports: [
-        TranslatePipe,
-        LazyLoadImageModule,
-      ],
-      providers: [
-        TranslateService,
-        provideTestTranslations(),
-        provideHttpClient(withFetch()),
-      ],
+      imports: [TranslatePipe, LazyLoadImageModule],
+      providers: [TranslateService, provideTestTranslations(), provideHttpClient(withFetch())],
     }).compileComponents();
   });
 

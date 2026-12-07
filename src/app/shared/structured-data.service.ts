@@ -385,7 +385,15 @@ export class StructuredDataService {
         height: 256,
       },
       articleSection: 'Technology',
-      keywords: ['Raspberry Pi', 'Home Security', 'Open Source', 'IoT', 'DIY', 'MCP', 'Model Context Protocol'],
+      keywords: [
+        'Raspberry Pi',
+        'Home Security',
+        'Open Source',
+        'IoT',
+        'DIY',
+        'MCP',
+        'Model Context Protocol',
+      ],
       about: [
         {
           '@type': 'Thing',
