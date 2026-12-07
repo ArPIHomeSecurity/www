@@ -32,18 +32,22 @@ jobs:
           node-version: '24'
           cache: 'npm'
 
+      - name: Cache Angular build 🔧
+        uses: actions/cache@v4
+        with:
+          path: .angular/cache
+          key: ${{ runner.os }}-angular-${{ hashFiles('package-lock.json', 'angular.json') }}-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-angular-${{ hashFiles('package-lock.json', 'angular.json') }}-
+
       - name: Install dependencies 🔧
-        run: |
-          npm ci
-          npm install -g @angular/cli
+        run: npm ci
 
       - name: Build application (SSG) 💪
-        run: |
-          ng build --configuration production --base-href  "https://www.arpi-security.info"
+        run: npx ng build --configuration production --base-href "/"
 
       - name: Test application 🤞
-        run: |
-          LANGUAGE=en ng test --watch false
+        run: LANGUAGE=en npx ng test --watch false
 
       - name: Setup Pages 📄
         uses: actions/configure-pages@v6
@@ -51,8 +55,11 @@ jobs:
       - name: Upload artifact 📦
         uses: actions/upload-pages-artifact@v5
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: './dist-prod/browser'
 
       - name: Deploy to GitHub Pages 🚀
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
