@@ -3,7 +3,7 @@
 Site: https://www.arpi-security.info/
 Project: ArPI (open-source Raspberry Pi based home security system)
 Owner/Organization: https://github.com/ArPIHomeSecurity
-Last reviewed: 2026-06-18
+Last reviewed: 2026-12-07
 
 ## Purpose
 ArPI is a DIY/open-source home security platform that lets users replace a legacy alarm mainboard while reusing existing sensors, keypads, sirens, and wiring. It provides modern web/mobile management, remote access, and integrations.
@@ -26,6 +26,7 @@ ArPI is a DIY/open-source home security platform that lets users replace a legac
 - Programmable outputs and automation hooks.
 - Notifications (email/SMS), power outage detection, arm/disarm delays.
 - Integrations with Home Assistant and Domoticz.
+- Compatible wireless Zigbee device integration alongside existing wired sensors.
 - Hardware interfaces for sensors, keypad (Wiegand), GSM, UPS, RTC.
 
 ## Technology stack (website content)
@@ -56,6 +57,12 @@ ArPI is a DIY/open-source home security platform that lets users replace a legac
 - Discovery manifest: https://www.arpi-security.info/.well-known/mcp.json
 - Release note reference: ArPI Software v2.2.0 introduces MCP support for AI assistant integration.
 - Source of truth for implementation details: ArPI GitHub repositories and developer documentation.
+
+## Zigbee support
+- ArPI Software v3.0.0 introduces compatible Zigbee device support.
+- Zigbee devices can extend an installation without replacing its existing wired security components.
+- Release notes: https://github.com/ArPIHomeSecurity/arpi_server/releases/tag/3.0.0
+- Treat the documentation and release notes as the source of truth for required coordinators, supported devices, and setup.
 
 ## Legal/usage notes
 - Terms describe service as provided "as is" and at user risk.

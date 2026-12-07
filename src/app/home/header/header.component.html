@@ -9,6 +9,7 @@
                 <mat-tab>
                   <img
                     [attr.src]="'assets/header/' + slide + '.jpg'"
+                    [attr.alt]="'arpi.home.' + slide + '.title' | translate"
                     (load)="imageLoaded($event)"
                     class="header-image"
                   />

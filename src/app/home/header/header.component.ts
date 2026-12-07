@@ -10,7 +10,7 @@ import { takeUntil } from 'rxjs/operators';
   standalone: false,
 })
 export class HeaderComponent implements OnDestroy {
-  slides = ['mcp', 'build', 'upgrade', 'opensource', 'cloudless'];
+  slides = ['build', 'upgrade', 'zigbee', 'mcp', 'cloudless', 'opensource'];
   selectedIndex = 0;
   private destroy$ = new Subject<void>();
   private autoSlideStarted = false;

@@ -81,6 +81,26 @@
           <ul>
             <li>
               <p>
+                {{ 'arpi.versions.sw.v3_0_0' | translate }}
+                <a
+                  href="https://github.com/ArPIHomeSecurity/arpi_server/releases/tag/3.0.0"
+                  target="_blank"
+                  rel="noopener"
+                  ><fa-icon class="download" [icon]="faDownload"></fa-icon>
+                  {{ 'arpi.versions.sw.server_package' | translate }}</a
+                >
+                |
+                <a
+                  href="https://github.com/ArPIHomeSecurity/arpi_management/releases/tag/v3.0.0"
+                  target="_blank"
+                  rel="noopener"
+                  ><fa-icon class="download" [icon]="faDownload"></fa-icon>
+                  {{ 'arpi.versions.sw.iso_image' | translate }}</a
+                >
+              </p>
+            </li>
+            <li>
+              <p>
                 {{ 'arpi.versions.sw.v2_8_0' | translate }}
                 <a
                   href="https://github.com/ArPIHomeSecurity/arpi_server/releases/tag/2.8.0"
@@ -232,12 +252,6 @@
             </li>
           </ul>
 
-          <h4>{{ 'arpi.versions.sw.plan' | translate }}</h4>
-          <ul>
-            <li>
-              <p>{{ 'arpi.versions.sw.v3_0_0' | translate }}</p>
-            </li>
-          </ul>
         </mat-card-content>
       </mat-card>
 

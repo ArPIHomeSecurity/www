@@ -34,7 +34,7 @@ export class StructuredDataService {
       },
       description:
         'ArPI is an open-source Raspberry Pi based home security system that allows you to replace ' +
-        'your old alarm system mainboard and reuse existing sensors, keypads, and sirens.',
+        'your old alarm system mainboard, reuse existing sensors, and add compatible Zigbee devices.',
       foundingDate: '2016',
       founder: {
         '@type': 'Person',
@@ -79,6 +79,7 @@ export class StructuredDataService {
         'Open Source Software',
         'DIY Electronics',
         'Home Automation',
+        'Zigbee',
         'Model Context Protocol (MCP)',
       ],
       mainEntityOfPage: {
@@ -98,7 +99,7 @@ export class StructuredDataService {
       alternateName: 'ArPI',
       description:
         'Open-source Raspberry Pi based home security system with web interface, mobile app, ' +
-        'DIY installation support, and MCP integration for AI assistants.',
+        'wired and Zigbee device support, DIY installation, and MCP integration for AI assistants.',
       applicationCategory: 'Security',
       operatingSystem: 'Raspberry Pi OS',
       downloadUrl: 'https://github.com/ArPIHomeSecurity/arpi_management/releases',
@@ -107,11 +108,12 @@ export class StructuredDataService {
         name: 'ArPIHomeSecurity',
       },
       programmingLanguage: 'Python,Typescript',
-      releaseNotes: 'https://github.com/ArPIHomeSecurity/arpi_server/releases/tag/v2.2.0',
-      softwareVersion: '2.2.0',
+      releaseNotes: 'https://github.com/ArPIHomeSecurity/arpi_server/releases/tag/3.0.0',
+      softwareVersion: '3.0.0',
       featureList: [
         'Remote access and notifications',
         'Reusable legacy sensors and keypads',
+        'Compatible Zigbee device integration',
         'Home automation integrations',
         'MCP support for AI assistant integration',
       ],

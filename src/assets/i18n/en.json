@@ -47,8 +47,8 @@
   "arpi.features.general.programmable.description": "You can use the board for controlling other devices with the programmable outputs.",
   "arpi.features.general.locations.title": "Locations/areas",
   "arpi.features.general.locations.description": "You can manage multiple locations or areas",
-  "arpi.features.general.homeautomation.title": "Home automation",
-  "arpi.features.general.homeautomation.description": "You can integrate the system with other home automation systems like Home Assistant, Domoticz.",
+  "arpi.features.general.homeautomation.title": "Zigbee & automation",
+  "arpi.features.general.homeautomation.description": "Expand your system with compatible wireless Zigbee devices and integrate with Home Assistant and Domoticz.",
 
   "arpi.features.ui.title": "User interface",
   "arpi.features.ui.description": "Experience complete control of your home security system with our intuitive and user-friendly application, accessible from both mobile devices and desktop computers.",
@@ -123,7 +123,9 @@
   "arpi.versions.sw.title": "ArPI software",
   "arpi.versions.sw.subtitle": "The open source software of the home security system",
   "arpi.versions.sw.releases": "Software releases",
-  "arpi.versions.sw.v3_0_0": "Zigbee support",
+  "arpi.versions.sw.server_package": "Server package",
+  "arpi.versions.sw.iso_image": "ISO image",
+  "arpi.versions.sw.v3_0_0": "2026.12 / v3.0.0 - Zigbee device support",
   "arpi.versions.sw.v2_8_0": "2026.09 / v2.8.0 - Network outage detection, improved notifications, SMS actions",
   "arpi.versions.sw.v2_7_0": "2026.08 / v2.7.0 - MQTT interface improvements",
   "arpi.versions.sw.v2_6_0": "2026.07 / v2.6.0 - Fixes for sensor sensitivity and silent alerts",
@@ -144,11 +146,12 @@
   "arpi.versions.sw.v0_6": "2020 / v0.6 - Generic improvements (security, error handling)",
   "arpi.versions.sw.v0_5": "2020 / v0.5 - Improved security",
   "arpi.versions.sw.v0_4": "2019 / v0.4 - DSC keypad handling",
-  "arpi.versions.sw.plan": "Planned software versions",
   "arpi.versions.case.title": "ArPI Case",
   "arpi.versions.case.subtitle": "Casing for the ArPI board V2.0",
   "arpi.versions.case.download_base": "Download base case STL",
   "arpi.versions.case.download_cover": "Download cover case STL",
+  "arpi.home.zigbee.title": "Zigbee support",
+  "arpi.home.zigbee.description": "Expand ArPI with compatible wireless Zigbee devices",
   "arpi.home.mcp.title": "MCP support",
   "arpi.home.mcp.description": "Integrate AI capabilities into your home security system",
   "arpi.home.build.title": "DIY",
@@ -200,5 +203,5 @@
   "arpi.news.06.content": "We start the development of ArPI Software v3.0 with Zigbee support.",
 
   "arpi.news.07.title": "ArPI Software version v3.0.0",
-  "arpi.news.07.content": "ArPI Software v3.0.0 is released with Zigbee support, enabling Zigbee devices to be integrated into your ArPI home security system."
+  "arpi.news.07.content": "ArPI Software v3.0.0 is now available with Zigbee support. Compatible wireless Zigbee devices can be integrated alongside existing wired sensors, allowing you to expand your security system without rewiring it."
 }
