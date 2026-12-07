@@ -193,5 +193,8 @@
   "arpi.news.05.content": "A rendszer MQTT vezérléséhez tartozó első kódhozzájárulás bekerült az ArPI Software v2.7.0-ba.",
 
   "arpi.news.06.title": "ArPI Zigbee támogatással",
-  "arpi.news.06.content": "Elkezdődött az ArPI Software v3.0 fejlesztése Zigbee támogatással."
+  "arpi.news.06.content": "Elkezdődött az ArPI Software v3.0 fejlesztése Zigbee támogatással.",
+
+  "arpi.news.07.title": "ArPI Software v3.0.0 verzió",
+  "arpi.news.07.content": "Megjelent az ArPI Software v3.0.0 Zigbee támogatással, amely lehetővé teszi Zigbee eszközök integrálását az ArPI otthoni biztonsági rendszerbe."
 }

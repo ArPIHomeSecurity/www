@@ -57,6 +57,13 @@ export class NewsComponent {
       date: '2026-09-12',
       content: 'arpi.news.06.content',
     },
+    {
+      title: 'arpi.news.07.title',
+      image: 'assets/news/arpi-server-3.0.0-zigbee.svg',
+      date: '2026-12-07',
+      content: 'arpi.news.07.content',
+      link: 'https://github.com/ArPIHomeSecurity/arpi_server/releases/tag/3.0.0',
+    },
     // Add more news items as needed
   ];
 
