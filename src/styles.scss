@@ -35,6 +35,29 @@ app-root {
   min-height: 100vh; /* Ensures it fills the whole viewport */
 }
 
+app-main .section-spacing {
+  padding: 48px 0;
+}
+
+app-main .section-heading {
+  margin: 0 0 24px;
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+
+app-main .section-spacing h3 {
+  margin: 0 0 16px;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 2rem;
+}
+
+@media (max-width: 599px) {
+  app-main .section-spacing {
+    padding: 32px 0;
+  }
+}
+
 .glow-effect {
   /* Renamed for clarity */
   border: none;

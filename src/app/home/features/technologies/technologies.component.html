@@ -1,11 +1,10 @@
-<div class="feature odd technologies">
+<div class="feature odd technologies section-spacing">
   <div class="container">
     <div class="grid">
-      <div class="col-12">
-        <h2>{{ 'arpi.features.stack' | translate }}</h2>
-      </div>
-
-      <div class="col-lg-1"></div>
+      <h2 class="col-12 section-heading">{{ 'arpi.features.stack' | translate }}</h2>
+    </div>
+    <div class="grid">
+      <div class="col-lg-1 spacer"></div>
       @for (layer of technologies; track layer) {
         <div class="col-12 col-lg-2">
           <mat-card class="h-100">

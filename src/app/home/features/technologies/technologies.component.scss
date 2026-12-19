@@ -1,24 +1,22 @@
 @use '../features.scss' as *;
 
 .technologies {
-  .mat-mdc-card-content {
-    width: 100%;
-    padding: 0px;
+  .spacer {
+    display: none;
   }
 
   img {
-    width: 100%;
-    max-width: 100px;
-    min-width: 50px;
-
-    margin: 15px;
+    width: 100px;
+    max-width: 100%;
   }
 
   .mat-mdc-card-content .grid {
-    row-gap: 5px;
+    row-gap: 16px;
+  }
+}
 
-    img {
-      margin: 0px 15px;
-    }
+@media (min-width: 1100px) {
+  .technologies .spacer {
+    display: block;
   }
 }
