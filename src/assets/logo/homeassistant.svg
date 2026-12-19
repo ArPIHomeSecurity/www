@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="110.15 -7.1875 326.7 408.375">
+  <path fill="#41b6ef" d="M145 201c-7 0-10-7-5-12L268 59c3-3 8-3 11 0l68 68v-12c0-4 3-6 7-6h19c4 0 7 3 7 7v44l27 29c5 5 2 12-5 12h-22v91c0 4-3 7-7 7H175c-4 0-7-3-7-7v-91z"/>
+  <g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M273 297V154l-21-21m21 21 22-21M273 235l-31-31v-30m0 30-26-26v-29m26 55h-30M273 263l25-26v-27m0 27 26-23v-65m0 49 22-22m-22 22-23-23m-3 66h47M273 297l-22-22v-31m0 31-36-36m36 36h-30m52 22 24-23h30"/>
+  </g>
+  <g fill="#41b6ef" stroke="#fff" stroke-width="6">
+    <circle cx="252" cy="133" r="7"/><circle cx="295" cy="133" r="7"/>
+    <circle cx="216" cy="149" r="7"/><circle cx="242" cy="174" r="7"/>
+    <circle cx="212" cy="205" r="7"/><circle cx="323" cy="149" r="7"/>
+    <circle cx="346" cy="176" r="7"/><circle cx="301" cy="175" r="7"/>
+    <circle cx="298" cy="210" r="7"/><circle cx="345" cy="241" r="7"/>
+    <circle cx="251" cy="244" r="7"/><circle cx="215" cy="239" r="7"/>
+    <circle cx="221" cy="275" r="7"/><circle cx="327" cy="274" r="7"/>
+  </g>
+  <text x="273.5" y="342" fill="#41b6ef" font-family="Arial, Helvetica, sans-serif" font-size="47" font-weight="bold" text-anchor="middle">
+    <tspan x="273.5">Home</tspan>
+    <tspan x="273.5" dy="46">Assistant</tspan>
+  </text>
+</svg>

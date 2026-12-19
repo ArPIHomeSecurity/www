@@ -13,4 +13,12 @@
 
     margin: 15px;
   }
+
+  .mat-mdc-card-content .grid {
+    row-gap: 5px;
+
+    img {
+      margin: 0px 15px;
+    }
+  }
 }

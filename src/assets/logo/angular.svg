@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Generator: Adobe Illustrator 19.1.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
-<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
-	 viewBox="0 0 250 250" style="enable-background:new 0 0 250 250;" xml:space="preserve">
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" style="enable-background:new 0 0 250 250;" xml:space="preserve" viewBox="-12.5 -16.875 275 343.75">
+<defs>
+	<linearGradient id="angular-text-gradient">
+		<stop offset="0%" stop-color="#ef238d"/>
+		<stop offset="100%" stop-color="#7800ff"/>
+	</linearGradient>
+</defs>
 <style type="text/css">
 	.st0{fill:#DD0031;}
 	.st1{fill:#C3002F;}
@@ -13,4 +18,5 @@
 	<path class="st2" d="M125,52.1L66.8,182.6h0h21.7h0l11.7-29.2h49.4l11.7,29.2h0h21.7h0L125,52.1L125,52.1L125,52.1L125,52.1
 		L125,52.1z M142,135.4H108l17-40.9L142,135.4z"/>
 </g>
+<text x="125" y="286" fill="url(#angular-text-gradient)" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="bold" text-anchor="middle">Angular</text>
 </svg>

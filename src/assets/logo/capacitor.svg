@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-22.35 -34.8125 491.7 614.625">
+  <path fill="#1193f5" d="M164 0 95 70l107 106 70-69z"/>
+  <path fill="#127ac2" d="m245 81 27 26-70 69z"/>
+  <path fill="#53b4f8" d="m377 0 70 69-107 107 107 106-70 70-175-176z"/>
+  <path fill="#53b4f8" d="M70 95 0 165l106 105L0 377l70 70 175-177z"/>
+  <path fill="#1193f5" d="m245 270 107 107-70 70-107-107z"/>
+  <path fill="#127ac2" d="m245 270-70 70 27 27z"/>
+  <text x="223.5" y="565" fill="#168be8" font-family="Arial, Helvetica, sans-serif" font-size="80" font-weight="bold" text-anchor="middle">Capacitor</text>
+</svg>

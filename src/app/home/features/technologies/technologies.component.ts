@@ -16,9 +16,14 @@ export class TechnologiesComponent implements OnDestroy {
       name: 'arpi.features.stack.hardware',
       items: [
         {
-          image: 'assets/logo/raspberry_pi.png',
+          image: 'assets/logo/raspberry_pi.svg#pi',
           url: 'https://www.raspberrypi.org',
           text: 'Raspberry Pi',
+        },
+        {
+          image: 'assets/logo/raspberry_pi.svg#os',
+          url: 'https://www.raspberrypi.com/software/',
+          text: 'Raspberry Pi OS',
         },
       ],
     },
@@ -45,6 +50,11 @@ export class TechnologiesComponent implements OnDestroy {
           url: 'https://mqtt.org/',
           text: 'MQTT',
         },
+        {
+          image: 'assets/logo/zigbee.svg',
+          url: 'https://zigbeealliance.org/',
+          text: 'Zigbee',
+        }
       ],
     },
     {
@@ -75,20 +85,35 @@ export class TechnologiesComponent implements OnDestroy {
           url: 'https://material.angular.io/',
           text: 'Angular Material',
         },
+        {
+          image: 'assets/logo/capacitor.svg',
+          url: 'https://capacitorjs.com/',
+          text: 'Capacitor',
+        },
+        {
+          image: 'assets/logo/android.svg',
+          url: 'https://developer.android.com',
+          text: 'Android',
+        },
       ],
     },
     {
       name: 'arpi.features.stack.integration',
       items: [
         {
-          image: 'assets/logo/homeassistant.png',
+          image: 'assets/logo/homeassistant.svg',
           url: 'https://www.home-assistant.io/',
           text: 'Home Assistant',
         },
         {
-          image: 'assets/logo/domoticz.png',
+          image: 'assets/logo/domoticz.svg',
           url: 'https://www.domoticz.com/',
           text: 'Domoticz',
+        },
+        {
+          image: 'assets/logo/mcp.svg',
+          url: 'https://modelcontextprotocol.io/',
+          text: 'Model Context Protocol',
         },
       ],
     },
