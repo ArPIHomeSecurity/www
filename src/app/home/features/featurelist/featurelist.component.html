@@ -8,14 +8,18 @@
         <mat-card class="h-100 col-12 col-md-6 col-lg-4">
           <mat-card-header>
             <mat-card-title>
-              <mat-icon fontSet="material-symbols-outlined" [color]="feature.color" material>{{
-                feature.icon
-              }}</mat-icon>
+              <mat-icon
+                class="feature-card__icon"
+                fontSet="material-symbols-outlined"
+                [color]="feature.color"
+                material
+                >{{ feature.icon }}</mat-icon
+              >
               {{ feature.title | translate }}
             </mat-card-title>
           </mat-card-header>
           <mat-card-content>
-            <p class="text-justify">{{ feature.description | translate }}</p>
+            <p>{{ feature.description | translate }}</p>
           </mat-card-content>
         </mat-card>
       }
