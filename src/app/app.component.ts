@@ -1,8 +1,6 @@
 import {
   AfterViewInit,
   Component,
-  ElementRef,
-  ViewChild,
   OnDestroy,
   PLATFORM_ID,
   inject,
@@ -32,8 +30,6 @@ import { ShareComponent } from './share/share.component';
   standalone: false,
 })
 export class AppComponent implements AfterViewInit, OnDestroy {
-  @ViewChild('consentButton') button!: ElementRef;
-
   faPrivacy = faShieldHalved;
   faTerms = faFileSignature;
   github = faGithub;
@@ -71,22 +67,16 @@ export class AppComponent implements AfterViewInit, OnDestroy {
   }
 
   openConsentDialog(): void {
-    const dialogRef = this.dialog.open(ConsentDialogComponent, {
+    this.dialog.open(ConsentDialogComponent, {
       width: '400px',
       disableClose: true,
-    });
-    dialogRef.afterClosed().subscribe(() => {
-      this.onConsentDialogClosed();
     });
   }
 
   openShareDialog(): void {
-    const dialogRef = this.dialog.open(ShareComponent, {
+    this.dialog.open(ShareComponent, {
       width: '400px',
       disableClose: true,
-    });
-    dialogRef.afterClosed().subscribe(() => {
-      this.onConsentDialogClosed();
     });
   }
 
@@ -107,20 +97,5 @@ export class AppComponent implements AfterViewInit, OnDestroy {
   useLanguage(language: string) {
     this.translate.use(language);
     this.language = language.toUpperCase();
-  }
-
-  onConsentDialogClosed() {
-    const consentLink = document.getElementById('consent-link');
-    if (consentLink) {
-      consentLink.classList.add('active');
-    }
-    this.button.nativeElement.classList.add('active');
-
-    setTimeout(() => {
-      this.button.nativeElement.classList.remove('active');
-      if (consentLink) {
-        consentLink.classList.remove('active');
-      }
-    }, 4000);
   }
 }

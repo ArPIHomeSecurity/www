@@ -1,26 +1,116 @@
-<div class="footer background">
+<mat-toolbar class="footer" color="primary" role="contentinfo">
   <div class="container">
     <div class="grid">
-      <div class="col-12 text-center">
-        &#169;
-        <span class="year" data-testid="footer-year">2016-{{ year }}</span
-        >&nbsp;
-        <a href="https://github.com/ArPIHomeSecurity" target="_blank" class="col-lg-4">
-          ArPIHomeSecurity &nbsp;<fa-icon [icon]="github"></fa-icon>
+      <div class="col-12 col-lg-4">
+        <a mat-flat-button color="primary" routerLink="/">
+          <img src="assets/arpi-logo-64.png" alt="" width="32" height="32" />
+          {{ 'arpi.title.long' | translate }}
         </a>
-        <br />
-        <a routerLink="/terms" class="col-lg-4">
-          <fa-icon [icon]="faTerms"></fa-icon> {{ 'arpi.footer.terms' | translate }}
-        </a>
-        <br />
-        <a routerLink="/privacy" class="col-lg-4">
-          <fa-icon [icon]="faPrivacy"></fa-icon> {{ 'arpi.footer.privacy' | translate }}
-        </a>
-        <br />
-        <a matButton id="consent-link" class="glow-effect" (click)="openConsentDialog()">
-          <fa-icon [icon]="faCookie"></fa-icon> {{ 'arpi.footer.consent' | translate }}
-        </a>
+        <p class="mat-body-medium">{{ 'arpi.footer.description' | translate }}</p>
+      </div>
+
+      <div class="col-12 col-lg-8">
+        <div class="grid">
+          <nav class="col-12 col-md-4" aria-labelledby="footer-explore">
+            <h2 mat-card-title id="footer-explore">
+              {{ 'arpi.footer.explore' | translate }}
+            </h2>
+            <ul>
+              <li>
+                <a mat-flat-button color="primary" routerLink="/" fragment="features">
+                  {{ 'arpi.menu.features' | translate }}
+                </a>
+              </li>
+              <li>
+                <a mat-flat-button color="primary" routerLink="/" fragment="board">
+                  {{ 'arpi.menu.board' | translate }}
+                </a>
+              </li>
+              <li>
+                <a mat-flat-button color="primary" routerLink="/" fragment="order">
+                  {{ 'arpi.menu.order' | translate }}
+                </a>
+              </li>
+              <li>
+                <a mat-flat-button color="primary" routerLink="/" fragment="contact">
+                  {{ 'arpi.menu.contact' | translate }}
+                </a>
+              </li>
+            </ul>
+          </nav>
+
+          <nav class="col-12 col-md-4" aria-labelledby="footer-resources">
+            <h2 mat-card-title id="footer-resources">
+              {{ 'arpi.footer.resources' | translate }}
+            </h2>
+            <ul>
+              <li>
+                <a mat-flat-button color="primary" routerLink="/" fragment="documentation">
+                  {{ 'arpi.menu.documentation' | translate }}
+                </a>
+              </li>
+              <li>
+                <a
+                  mat-flat-button
+                  color="primary"
+                  href="https://demo.arpi-security.info/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {{ 'arpi.features.demo.link' | translate }}
+                </a>
+              </li>
+              <li>
+                <a
+                  mat-flat-button
+                  color="primary"
+                  href="https://github.com/ArPIHomeSecurity"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <fa-icon [icon]="github"></fa-icon> GitHub
+                </a>
+              </li>
+            </ul>
+          </nav>
+
+          <nav class="col-12 col-md-4" aria-labelledby="footer-legal">
+            <h2 mat-card-title id="footer-legal">
+              {{ 'arpi.footer.legal' | translate }}
+            </h2>
+            <ul>
+              <li>
+                <a mat-flat-button color="primary" routerLink="/privacy">
+                  {{ 'arpi.footer.privacy' | translate }}
+                </a>
+              </li>
+              <li>
+                <a mat-flat-button color="primary" routerLink="/terms">
+                  {{ 'arpi.footer.terms' | translate }}
+                </a>
+              </li>
+              <li>
+                <button
+                  mat-flat-button
+                  color="primary"
+                  type="button"
+                  id="consent-link"
+                  (click)="openConsentDialog()"
+                >
+                  {{ 'arpi.footer.consent' | translate }}
+                </button>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+
+      <div class="col-12">
+        <mat-divider></mat-divider>
+        <p class="mat-body-small">
+          &#169; <span data-testid="footer-year">2016-{{ year }}</span> ArPIHomeSecurity
+        </p>
       </div>
     </div>
   </div>
-</div>
+</mat-toolbar>

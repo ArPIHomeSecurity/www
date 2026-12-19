@@ -1,7 +1,15 @@
-.background {
-  background: linear-gradient(to right, #0072ff, #00aaff);
+.footer {
+  height: auto;
+  min-height: 64px;
+  padding: 32px 16px 16px;
+  white-space: normal;
 }
 
-.footer {
-  padding: 20px;
+.footer ul {
+  padding: 0;
+  list-style: none;
+}
+
+.footer mat-divider {
+  border-top-color: rgba(255, 255, 255, 0.3);
 }
