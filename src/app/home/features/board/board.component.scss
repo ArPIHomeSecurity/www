@@ -1,4 +1,13 @@
 @use '../features.scss' as *;
 
-.description {
+@media (min-width: 600px) {
+  .feature.odd {
+    .description {
+      order: 2;
+    }
+
+    .board {
+      order: 1;
+    }
+  }
 }

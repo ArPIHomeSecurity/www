@@ -4,12 +4,19 @@ import {
   DescriptionStrategy,
   Image,
   LineLayout,
-  ModalGalleryRef,
   ModalGalleryService,
   ModalLibConfig,
   PlainGalleryStrategy,
   PlainLibConfig,
 } from '@ks89/angular-modal-gallery';
+import { TranslateService } from '@ngx-translate/core';
+
+interface BoardFeature {
+  id: number;
+  title: string;
+  text: string;
+  properties: string[];
+}
 
 @Component({
   selector: 'app-board',
@@ -19,9 +26,12 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BoardComponent {
-  constructor(private modalGalleryService: ModalGalleryService) {}
+  constructor(
+    private modalGalleryService: ModalGalleryService,
+    private translate: TranslateService,
+  ) {}
 
-  features = [
+  readonly features: BoardFeature[] = [
     {
       id: 11,
       title: 'channels',
@@ -62,25 +72,32 @@ export class BoardComponent {
     },
   };
 
-  private imagesCache: { [title: string]: Image[] } = {};
+  private imagesCache: { [key: string]: Image[] } = {};
 
   getImages(title: string) {
-    if (!this.imagesCache[title]) {
-      this.imagesCache[title] = [
-        new Image(0, { img: 'assets/ArPI_V3.0/arpi_board_' + title + '.png' }),
-      ];
+    const language = this.translate.currentLang || this.translate.getFallbackLang() || 'en';
+    const cacheKey = `${language}:${title}`;
+
+    if (!this.imagesCache[cacheKey]) {
+      const featureTitle = this.translate.instant(`arpi.features.${title}.title`);
+      const alt = this.translate.instant('arpi.features.board.imageAlt', {
+        feature: featureTitle,
+      });
+      const image = 'assets/ArPI_V3.0/arpi_board_' + title + '.png';
+
+      this.imagesCache[cacheKey] = [new Image(0, { img: image, alt }, { img: image, alt })];
     }
-    return this.imagesCache[title];
+    return this.imagesCache[cacheKey];
   }
 
-  trackByFeatureId(index: number, feature: any) {
+  trackByFeatureId(_index: number, feature: BoardFeature) {
     return feature.id;
   }
 
   onShow(id: number, index: number, title: string): void {
     const images: Image[] = this.getImages(title);
 
-    const dialogRef: ModalGalleryRef = this.modalGalleryService.open({
+    this.modalGalleryService.open({
       id,
       images,
       currentImage: images[index],
@@ -107,6 +124,6 @@ export class BoardComponent {
           strategy: ButtonsStrategy.DEFAULT,
         },
       } as ModalLibConfig,
-    }) as ModalGalleryRef;
+    });
   }
 }
