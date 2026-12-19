@@ -172,8 +172,8 @@
   "arpi.contact.message": "Message",
   "arpi.contact.social": "Contact Us on Slack",
   "arpi.order.title": "Order your ArPI interface board",
-  "arpi.order.description": "If you want to order an ArPI interface board, please contact us in a message here or on Slack or buy on Tindie!",
-  "arpi.order.external": "Buy",
+  "arpi.order.description": "Order the ArPI v3.0 interface board from our Tindie store. If you have questions before ordering, contact us.",
+  "arpi.order.external": "Buy on Tindie",
   "arpi.share.title": "Share",
 
   "arpi.consent.title": "Cookie consent",

@@ -8,6 +8,15 @@
   }
 }
 
-.buy {
-  margin-top: 25px;
+.order-actions {
+  gap: 12px;
+}
+
+.contact-action {
+  background-color: #ffaa55;
+  color: #fff;
+}
+
+.contact-action:hover {
+  background-color: #ff8822;
 }

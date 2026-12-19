@@ -6,24 +6,30 @@
           <mat-card-title>{{ 'arpi.order.title' | translate }}</mat-card-title>
         </mat-card-header>
         <mat-card-content>
-          <p>{{ 'arpi.order.description' | translate }}</p>
-
-          <div class="row buy">
-            <div class="col-md-12">
-              <p class="text-center">
-                <a
-                  href="https://www.tindie.com/stores/gkovacs81/?ref=offsite_badges&utm_source=sellers_gkovacs81&utm_medium=badges&utm_campaign=badge_large"
-                  ><img
-                    src="https://d2ss6ovg47m0r5.cloudfront.net/badges/tindie-larges.png"
-                    alt="I sell on Tindie"
-                    width="200"
-                    height="104"
-                    loading="lazy"
-                /></a>
-              </p>
+          <div class="grid">
+            <div class="col-12 col-md-8">
+              <p>{{ 'arpi.order.description' | translate }}</p>
+            </div>
+            <div class="col-12 col-md-4 text-center">
+              <img src="assets/tindie-logo.png" alt="Tindie" width="140" height="70" />
             </div>
           </div>
         </mat-card-content>
+        <mat-card-actions align="end" class="order-actions">
+          <a mat-raised-button class="contact-action" routerLink="/" fragment="contact">
+            {{ 'arpi.menu.contact' | translate }}
+          </a>
+          <a
+            mat-flat-button
+            color="primary"
+            href="https://www.tindie.com/products/gkovacs81/arpi-board-v30/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <fa-icon [icon]="faLink" aria-hidden="true"></fa-icon>
+            {{ 'arpi.order.external' | translate }}
+          </a>
+        </mat-card-actions>
       </mat-card>
     </div>
   </div>

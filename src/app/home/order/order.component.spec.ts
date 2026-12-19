@@ -35,4 +35,14 @@ describe('OrderComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('links to the current ArPI Board product on Tindie', () => {
+    const link: HTMLAnchorElement = fixture.nativeElement.querySelector(
+      'a[href="https://www.tindie.com/products/gkovacs81/arpi-board-v30/"]',
+    );
+
+    expect(link).toBeTruthy();
+    expect(link.target).toBe('_blank');
+    expect(link.rel).toContain('noopener');
+  });
 });
