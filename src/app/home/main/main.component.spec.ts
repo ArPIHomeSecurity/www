@@ -98,4 +98,20 @@ describe('MainComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('presents the board before the user interface and technologies', () => {
+    const features: HTMLElement = fixture.nativeElement.querySelector('.features');
+    const sections = Array.from(features.children).map(element => element.tagName.toLowerCase());
+
+    expect(sections).toEqual([
+      'a',
+      'app-featurelist',
+      'a',
+      'app-board',
+      'a',
+      'app-user-interface',
+      'a',
+      'app-technologies',
+    ]);
+  });
 });
