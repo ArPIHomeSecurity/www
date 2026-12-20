@@ -9,11 +9,16 @@
   }
 }
 
-.badges {
-  margin-top: 20px;
+.contributor-profiles {
+  margin-top: 24px;
 }
 
-.badge-base.LI-profile-badge {
-  margin: 0 auto;
-  text-align: center;
+.contributor-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  fa-icon {
+    margin-right: 8px;
+  }
 }
