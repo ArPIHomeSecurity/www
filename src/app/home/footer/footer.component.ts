@@ -1,6 +1,6 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { faGithub } from '@fortawesome/free-brands-svg-icons';
+import { faGithub, faSlack } from '@fortawesome/free-brands-svg-icons';
 import { ConsentDialogComponent } from '../../consent.dialog/consent.dialog.component';
 
 @Component({
@@ -13,6 +13,7 @@ import { ConsentDialogComponent } from '../../consent.dialog/consent.dialog.comp
 export class FooterComponent implements OnInit {
   year = new Date().getFullYear();
   github = faGithub;
+  slack = faSlack;
 
   constructor(private dialog: MatDialog) {}
 

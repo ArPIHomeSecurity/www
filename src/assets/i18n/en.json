@@ -10,6 +10,12 @@
   "arpi.action.learnMoreAboutNewTab": "Learn more about {{ feature }} (opens in a new tab)",
 
   "arpi.menu.features": "Features",
+  "arpi.menu.resources": "Resources",
+  "arpi.menu.navigation": "Main navigation",
+  "arpi.menu.language": "Language",
+  "arpi.menu.open": "Open navigation",
+  "arpi.menu.githubNewTab": "GitHub (opens in a new tab)",
+  "arpi.menu.slackNewTab": "Slack (opens in a new tab)",
   "arpi.menu.user_interface": "User interface",
   "arpi.menu.board": "Board",
   "arpi.menu.technologies": "Technologies",

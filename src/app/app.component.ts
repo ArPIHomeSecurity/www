@@ -11,13 +11,14 @@ import { BreakpointObserver } from '@angular/cdk/layout';
 import { MatDialog } from '@angular/material/dialog';
 import { TranslateService } from '@ngx-translate/core';
 
-import { faGithub, faSlack } from '@fortawesome/free-brands-svg-icons';
+import { faGithub } from '@fortawesome/free-brands-svg-icons';
 import {
   faCookie,
   faFileSignature,
   faShareAlt,
   faShieldHalved,
 } from '@fortawesome/free-solid-svg-icons';
+import { Subscription } from 'rxjs';
 
 import { ConsentDialogComponent } from './consent.dialog/consent.dialog.component';
 import { ShareComponent } from './share/share.component';
@@ -33,7 +34,6 @@ export class AppComponent implements AfterViewInit, OnDestroy {
   faPrivacy = faShieldHalved;
   faTerms = faFileSignature;
   github = faGithub;
-  slack = faSlack;
   faShareAlt = faShareAlt;
   faCookie = faCookie;
 
@@ -41,7 +41,7 @@ export class AppComponent implements AfterViewInit, OnDestroy {
   title = 'www';
 
   isDesktop = true;
-  private breakpointSubscription: any;
+  private breakpointSubscription: Subscription;
   private platformId = inject(PLATFORM_ID);
 
   constructor(

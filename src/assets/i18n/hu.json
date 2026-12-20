@@ -8,6 +8,12 @@
   "arpi.action.learnMoreAboutNewTab": "További információ: {{ feature }} (új lapon nyílik meg)",
 
   "arpi.menu.features": "Funkciók",
+  "arpi.menu.resources": "Hasznos hivatkozások",
+  "arpi.menu.navigation": "Fő navigáció",
+  "arpi.menu.language": "Nyelv",
+  "arpi.menu.open": "Navigáció megnyitása",
+  "arpi.menu.githubNewTab": "GitHub (új lapon nyílik meg)",
+  "arpi.menu.slackNewTab": "Slack (új lapon nyílik meg)",
   "arpi.menu.user_interface": "Felhasználói felület",
   "arpi.menu.board": "Kártya",
   "arpi.menu.technologies": "Technológiák",
