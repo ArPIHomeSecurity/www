@@ -1,6 +1,6 @@
-import { Component, OnDestroy, NgZone, ChangeDetectionStrategy } from '@angular/core';
-import { interval, Subject } from 'rxjs';
-import { takeUntil } from 'rxjs/operators';
+import { DOCUMENT } from '@angular/common';
+import { ChangeDetectionStrategy, Component, Inject, OnDestroy } from '@angular/core';
+import { interval, Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-header',
@@ -12,29 +12,41 @@ import { takeUntil } from 'rxjs/operators';
 export class HeaderComponent implements OnDestroy {
   slides = ['build', 'upgrade', 'zigbee', 'mcp', 'cloudless', 'opensource'];
   selectedIndex = 0;
-  private destroy$ = new Subject<void>();
+  isPlaying = true;
   private autoSlideStarted = false;
+  private slideTimer?: Subscription;
 
-  constructor() {}
+  constructor(@Inject(DOCUMENT) private document: Document) {}
 
   startAutoSlide() {
-    if (!this.autoSlideStarted) {
-      this.autoSlideStarted = true;
-      interval(5000)
-        .pipe(takeUntil(this.destroy$))
-        .subscribe(() => {
-          this.selectedIndex = (this.selectedIndex + 1) % this.slides.length;
-        });
+    if (this.autoSlideStarted) {
+      return;
+    }
+
+    this.autoSlideStarted = true;
+    if (this.document.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      this.isPlaying = false;
+      return;
+    }
+
+    this.startTimer();
+  }
+
+  selectSlide(index: number) {
+    this.selectedIndex = index;
+    if (this.slideTimer) {
+      this.startTimer();
     }
   }
 
-  ngOnDestroy() {
-    this.destroy$.next();
-    this.destroy$.complete();
+  private startTimer() {
+    this.slideTimer?.unsubscribe();
+    this.slideTimer = interval(5000).subscribe(() => {
+      this.selectedIndex = (this.selectedIndex + 1) % this.slides.length;
+    });
   }
 
-  imageLoaded(event: Event) {
-    // we need to start auto sliding here, otherwise the development server has a timeout issue
-    this.startAutoSlide();
+  ngOnDestroy() {
+    this.slideTimer?.unsubscribe();
   }
 }
