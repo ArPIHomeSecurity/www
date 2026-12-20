@@ -19,7 +19,7 @@ This site is configured for Static Site Generation with prerendering enabled.
 
 **Build for production:**
 ```bash
-npm run build:ssg
+npm run build:prod
 ```
 
 **Serve locally:**
@@ -29,6 +29,7 @@ npm run serve:static
 
 **Routes prerendered:**
 - `/` - Home page
+- `/news` - News
 - `/privacy` - Privacy policy  
 - `/terms` - Terms of service
 
