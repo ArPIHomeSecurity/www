@@ -202,6 +202,12 @@
   "arpi.footer.consent": "Cookie consent",
 
   "arpi.news.title": "News",
+  "arpi.news.eyebrow": "ArPI project updates",
+  "arpi.news.subtitle": "Follow hardware launches, software releases, and the latest improvements to the ArPI home security platform.",
+  "arpi.news.latest": "Latest update",
+  "arpi.news.archive": "Previous updates",
+  "arpi.news.viewAnnouncement": "View announcement",
+  "arpi.news.openExternal": "View {{title}} (opens in a new tab)",
   "arpi.news.readMore": "Read more",
   "arpi.news.readLess": "Read less",
 

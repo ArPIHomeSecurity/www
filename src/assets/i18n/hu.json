@@ -61,7 +61,7 @@
   "arpi.features.general.locations.description": "Több helyet vagy területet kezelhetsz",
   "arpi.features.general.homeautomation.title": "Zigbee és automatizálás",
   "arpi.features.general.homeautomation.description": "Bővítsd a rendszert kompatibilis vezeték nélküli Zigbee eszközökkel, és integráld a Home Assistant és Domoticz rendszerekkel.",
-  
+
   "arpi.features.ui.title": "Felhasználói felület",
   "arpi.features.ui.description": "Használd és konfiguráld otthoni biztonsági rendszered egy könnyen kezelhető böngésző alkalmazással asztali számítógépről vagy akár a mobilodról.",
 
@@ -200,6 +200,12 @@
   "arpi.footer.consent": "Süti hozzájárulás",
 
   "arpi.news.title": "Hírek",
+  "arpi.news.eyebrow": "ArPI projektfrissítések",
+  "arpi.news.subtitle": "Kövesd a hardverújdonságokat, szoftverkiadásokat és az ArPI otthonbiztonsági rendszer legújabb fejlesztéseit.",
+  "arpi.news.latest": "Legújabb frissítés",
+  "arpi.news.archive": "Korábbi frissítések",
+  "arpi.news.viewAnnouncement": "Bejelentés megtekintése",
+  "arpi.news.openExternal": "{{title}} megtekintése (új lapon nyílik meg)",
   "arpi.news.readMore": "Tovább olvasom",
   "arpi.news.readLess": "Kevesebb",
 

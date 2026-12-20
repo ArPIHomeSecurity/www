@@ -1,48 +1,109 @@
-<div class="background">
-  <div class="container">
-    <div class="grid">
-      <div class="col-12">
-        <h1>{{ 'arpi.news.title' | translate }}</h1>
-      </div>
+<div class="news-page">
+  <section class="news-hero">
+    <div class="container news-hero-content">
+      <p class="news-eyebrow">{{ 'arpi.news.eyebrow' | translate }}</p>
+      <h1>{{ 'arpi.news.title' | translate }}</h1>
+      <p class="news-intro">{{ 'arpi.news.subtitle' | translate }}</p>
+    </div>
+  </section>
 
-      @for (news of newsList.slice().reverse(); track news; let i = $index) {
-        <article class="col-12">
-          <mat-card class="col-3">
+  <div class="container news-content">
+    <section class="featured-section" [attr.aria-label]="'arpi.news.latest' | translate">
+      <article>
+        <mat-card class="featured-card">
+          <img
+            mat-card-image
+            class="featured-image"
+            [src]="featuredNews.image"
+            [alt]="featuredNews.title | translate"
+            fetchpriority="high"
+          />
+          <div class="featured-copy">
             <mat-card-header>
+              <mat-card-subtitle class="news-kicker">
+                {{ 'arpi.news.latest' | translate }}
+              </mat-card-subtitle>
               <mat-card-title>
-                <h2>{{ news.title | translate }}</h2>
+                <h2>{{ featuredNews.title | translate }}</h2>
               </mat-card-title>
-              <mat-card-subtitle class="card-subtitle mb-2 text-muted">
-                <time [attr.datetime]="news.date">{{ news.date | date }}</time>
+              <mat-card-subtitle>
+                <time [attr.datetime]="featuredNews.date">
+                  {{ featuredNews.date | date: 'longDate' }}
+                </time>
               </mat-card-subtitle>
             </mat-card-header>
-            <img
-              mat-card-image
-              [src]="news.image"
-              class="img-fluid rounded-start news-image"
-              [alt]="news.title | translate"
-              loading="lazy"
-            />
             <mat-card-content>
-              <p>{{ news.content | translate }}</p>
+              <p>{{ featuredNews.content | translate }}</p>
             </mat-card-content>
-            @if (news.link) {
-              <mat-divider></mat-divider>
-              <mat-card-actions align="end">
+            @if (featuredNews.link) {
+              <mat-card-actions>
                 <a
-                  matButton
+                  mat-raised-button
                   color="primary"
-                  [href]="news.link"
+                  [href]="featuredNews.link"
                   target="_blank"
                   rel="noopener noreferrer"
+                  [attr.aria-label]="
+                    'arpi.news.openExternal'
+                      | translate: { title: (featuredNews.title | translate) }
+                  "
                 >
-                  {{ 'arpi.action.view' | translate }}
+                  {{ 'arpi.news.viewAnnouncement' | translate }}
                 </a>
               </mat-card-actions>
             }
-          </mat-card>
-        </article>
-      }
-    </div>
+          </div>
+        </mat-card>
+      </article>
+    </section>
+
+    <section class="archive-section" [attr.aria-labelledby]="'news-archive-title'">
+      <div class="archive-heading">
+        <h2 id="news-archive-title">{{ 'arpi.news.archive' | translate }}</h2>
+      </div>
+
+      <div class="news-grid">
+        @for (news of archiveNews; track news.date; let i = $index) {
+          <article>
+            <mat-card class="news-card">
+              <img
+                mat-card-image
+                class="news-card-image"
+                [src]="news.image"
+                [alt]="news.title | translate"
+                [attr.loading]="i === 0 ? 'eager' : 'lazy'"
+              />
+              <mat-card-header>
+                <mat-card-subtitle>
+                  <time [attr.datetime]="news.date">{{ news.date | date: 'longDate' }}</time>
+                </mat-card-subtitle>
+                <mat-card-title>
+                  <h3>{{ news.title | translate }}</h3>
+                </mat-card-title>
+              </mat-card-header>
+              <mat-card-content>
+                <p>{{ news.content | translate }}</p>
+              </mat-card-content>
+              @if (news.link) {
+                <mat-card-actions>
+                  <a
+                    mat-button
+                    color="primary"
+                    [href]="news.link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    [attr.aria-label]="
+                      'arpi.news.openExternal' | translate: { title: (news.title | translate) }
+                    "
+                  >
+                    {{ 'arpi.news.viewAnnouncement' | translate }}
+                  </a>
+                </mat-card-actions>
+              }
+            </mat-card>
+          </article>
+        }
+      </div>
+    </section>
   </div>
 </div>

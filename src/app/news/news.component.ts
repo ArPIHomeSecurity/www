@@ -1,10 +1,10 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 interface NewsItem {
-  title: string; // translation id
+  title: string;
   image: string;
   date: string;
-  content: string; // translation id
+  content: string;
   link?: string;
 }
 
@@ -16,7 +16,7 @@ interface NewsItem {
   standalone: false,
 })
 export class NewsComponent {
-  newsList: NewsItem[] = [
+  readonly newsList: NewsItem[] = [
     {
       title: 'arpi.news.01.title',
       image: 'assets/news/2025-10-08.webp',
@@ -64,6 +64,8 @@ export class NewsComponent {
       content: 'arpi.news.07.content',
       link: 'https://github.com/ArPIHomeSecurity/arpi_server/releases/tag/3.0.0',
     },
-    // Add more news items as needed
   ];
+
+  readonly featuredNews = this.newsList[this.newsList.length - 1];
+  readonly archiveNews = this.newsList.slice(0, -1).reverse();
 }
