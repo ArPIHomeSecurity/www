@@ -1,13 +1,1 @@
 @use '../features.scss' as *;
-
-.feature-card__icon {
-  display: inline-grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  margin-right: 0.75rem;
-  border-radius: 50%;
-  background: #f1f3fa;
-  font-size: 1.35rem;
-  vertical-align: middle;
-}
