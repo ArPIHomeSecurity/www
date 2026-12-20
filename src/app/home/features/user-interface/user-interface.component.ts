@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, NgZone } from '@angular/core';
 import { interval, Subject, takeUntil } from 'rxjs';
 
 @Component({
@@ -45,30 +45,34 @@ export class UserInterfaceComponent {
   private destroy$ = new Subject<void>();
   private autoSlideStarted = false;
 
-  constructor() {}
+  constructor(private ngZone: NgZone) {}
 
   startAutoSlide() {
     if (!this.autoSlideStarted) {
       this.autoSlideStarted = true;
-      interval(5000)
-        .pipe(takeUntil(this.destroy$))
-        .subscribe(() => {
-          const nextIndex = (this.selectedIndex + 1) % this.tabs.length;
+      this.ngZone.runOutsideAngular(() => {
+        interval(5000)
+          .pipe(takeUntil(this.destroy$))
+          .subscribe(() => {
+            const nextIndex = (this.selectedIndex + 1) % this.tabs.length;
+            const nextImgObj = this.tabs[nextIndex];
 
-          // Preload next image and wait for it to load before switching
-          const nextImgObj = this.tabs[nextIndex];
-          if (!nextImgObj.loaded) {
-            const nextImg = new Image();
-            nextImg.src = nextImgObj.img;
-            nextImg.onload = () => {
-              nextImgObj.loaded = true;
-              // get index of nextImgObj in tabs array
-              this.selectedIndex = this.tabs.indexOf(nextImgObj);
-            };
-          } else {
-            this.selectedIndex = nextIndex;
-          }
-        });
+            if (!nextImgObj.loaded) {
+              const nextImg = new Image();
+              nextImg.src = nextImgObj.img;
+              nextImg.onload = () => {
+                this.ngZone.run(() => {
+                  nextImgObj.loaded = true;
+                  this.selectedIndex = this.tabs.indexOf(nextImgObj);
+                });
+              };
+            } else {
+              this.ngZone.run(() => {
+                this.selectedIndex = nextIndex;
+              });
+            }
+          });
+      });
     }
   }
 

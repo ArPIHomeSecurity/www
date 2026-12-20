@@ -104,14 +104,18 @@ describe('MainComponent', () => {
     const sections = Array.from(features.children).map(element => element.tagName.toLowerCase());
 
     expect(sections).toEqual([
-      'a',
       'app-featurelist',
-      'a',
       'app-board',
-      'a',
       'app-user-interface',
-      'a',
       'app-technologies',
     ]);
+  });
+
+  it('places fragment ids on the target sections', () => {
+    expect(fixture.nativeElement.querySelector('#features')).toBeTruthy();
+    expect(fixture.nativeElement.querySelector('#board')).toBeTruthy();
+    expect(fixture.nativeElement.querySelector('#documentation')).toBeTruthy();
+    expect(fixture.nativeElement.querySelector('#contact')).toBeTruthy();
+    expect(fixture.nativeElement.querySelectorAll('a[id]').length).toBe(0);
   });
 });

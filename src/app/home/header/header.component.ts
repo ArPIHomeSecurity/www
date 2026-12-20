@@ -1,5 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import { ChangeDetectionStrategy, Component, Inject, OnDestroy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Inject, NgZone, OnDestroy } from '@angular/core';
 import { interval, Subscription } from 'rxjs';
 
 @Component({
@@ -16,7 +16,10 @@ export class HeaderComponent implements OnDestroy {
   private autoSlideStarted = false;
   private slideTimer?: Subscription;
 
-  constructor(@Inject(DOCUMENT) private document: Document) {}
+  constructor(
+    @Inject(DOCUMENT) private document: Document,
+    private ngZone: NgZone,
+  ) {}
 
   startAutoSlide() {
     if (this.autoSlideStarted) {
@@ -41,8 +44,12 @@ export class HeaderComponent implements OnDestroy {
 
   private startTimer() {
     this.slideTimer?.unsubscribe();
-    this.slideTimer = interval(5000).subscribe(() => {
-      this.selectedIndex = (this.selectedIndex + 1) % this.slides.length;
+    this.ngZone.runOutsideAngular(() => {
+      this.slideTimer = interval(5000).subscribe(() => {
+        this.ngZone.run(() => {
+          this.selectedIndex = (this.selectedIndex + 1) % this.slides.length;
+        });
+      });
     });
   }
 

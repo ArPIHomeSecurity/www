@@ -13,10 +13,16 @@
         <mat-icon fontSet="material-symbols-outlined" iconPositionEnd>arrow_drop_down</mat-icon>
       </button>
       <mat-menu #featuresMenu="matMenu">
-        <a mat-menu-item href="/#features">{{ 'arpi.menu.features' | translate }}</a>
-        <a mat-menu-item href="/#board">{{ 'arpi.menu.board' | translate }}</a>
-        <a mat-menu-item href="/#user-interface">{{ 'arpi.menu.user_interface' | translate }}</a>
-        <a mat-menu-item href="/#technologies">{{ 'arpi.menu.technologies' | translate }}</a>
+        <a mat-menu-item routerLink="/" fragment="features">{{
+          'arpi.menu.features' | translate
+        }}</a>
+        <a mat-menu-item routerLink="/" fragment="board">{{ 'arpi.menu.board' | translate }}</a>
+        <a mat-menu-item routerLink="/" fragment="user-interface">{{
+          'arpi.menu.user_interface' | translate
+        }}</a>
+        <a mat-menu-item routerLink="/" fragment="technologies">{{
+          'arpi.menu.technologies' | translate
+        }}</a>
       </mat-menu>
 
       <button mat-button [matMenuTriggerFor]="resourcesMenu">
@@ -24,8 +30,12 @@
         <mat-icon fontSet="material-symbols-outlined" iconPositionEnd>arrow_drop_down</mat-icon>
       </button>
       <mat-menu #resourcesMenu="matMenu">
-        <a mat-menu-item href="/#documentation">{{ 'arpi.menu.documentation' | translate }}</a>
-        <a mat-menu-item href="/#versions">{{ 'arpi.menu.versions' | translate }}</a>
+        <a mat-menu-item routerLink="/" fragment="documentation">{{
+          'arpi.menu.documentation' | translate
+        }}</a>
+        <a mat-menu-item routerLink="/" fragment="versions">{{
+          'arpi.menu.versions' | translate
+        }}</a>
         <a mat-menu-item routerLink="/news">{{ 'arpi.menu.news' | translate }}</a>
       </mat-menu>
 
@@ -34,11 +44,13 @@
         <mat-icon fontSet="material-symbols-outlined" iconPositionEnd>arrow_drop_down</mat-icon>
       </button>
       <mat-menu #aboutMenu="matMenu">
-        <a mat-menu-item href="/#about">{{ 'arpi.menu.about' | translate }}</a>
-        <a mat-menu-item href="/#contact">{{ 'arpi.menu.contact' | translate }}</a>
+        <a mat-menu-item routerLink="/" fragment="about">{{ 'arpi.menu.about' | translate }}</a>
+        <a mat-menu-item routerLink="/" fragment="contact">{{ 'arpi.menu.contact' | translate }}</a>
       </mat-menu>
 
-      <a mat-flat-button color="accent" href="/#order">{{ 'arpi.menu.order' | translate }}</a>
+      <a mat-flat-button color="accent" routerLink="/" fragment="order">{{
+        'arpi.menu.order' | translate
+      }}</a>
       <button
         mat-button
         [matMenuTriggerFor]="langMenu"
@@ -80,25 +92,25 @@
       <nav [attr.aria-label]="'arpi.menu.navigation' | translate">
         <mat-list>
           <div mat-subheader>{{ 'arpi.menu.features' | translate }}</div>
-          <a mat-list-item href="/#features" (click)="sidenav.close()">{{
+          <a mat-list-item routerLink="/" fragment="features" (click)="sidenav.close()">{{
             'arpi.menu.features' | translate
           }}</a>
-          <a mat-list-item href="/#board" (click)="sidenav.close()">{{
+          <a mat-list-item routerLink="/" fragment="board" (click)="sidenav.close()">{{
             'arpi.menu.board' | translate
           }}</a>
-          <a mat-list-item href="/#user-interface" (click)="sidenav.close()">{{
+          <a mat-list-item routerLink="/" fragment="user-interface" (click)="sidenav.close()">{{
             'arpi.menu.user_interface' | translate
           }}</a>
-          <a mat-list-item href="/#technologies" (click)="sidenav.close()">{{
+          <a mat-list-item routerLink="/" fragment="technologies" (click)="sidenav.close()">{{
             'arpi.menu.technologies' | translate
           }}</a>
           <mat-divider></mat-divider>
 
           <div mat-subheader>{{ 'arpi.menu.resources' | translate }}</div>
-          <a mat-list-item href="/#documentation" (click)="sidenav.close()">{{
+          <a mat-list-item routerLink="/" fragment="documentation" (click)="sidenav.close()">{{
             'arpi.menu.documentation' | translate
           }}</a>
-          <a mat-list-item href="/#versions" (click)="sidenav.close()">{{
+          <a mat-list-item routerLink="/" fragment="versions" (click)="sidenav.close()">{{
             'arpi.menu.versions' | translate
           }}</a>
           <a mat-list-item routerLink="/news" (click)="sidenav.close()">{{
@@ -107,15 +119,15 @@
           <mat-divider></mat-divider>
 
           <div mat-subheader>{{ 'arpi.menu.about' | translate }}</div>
-          <a mat-list-item href="/#about" (click)="sidenav.close()">{{
+          <a mat-list-item routerLink="/" fragment="about" (click)="sidenav.close()">{{
             'arpi.menu.about' | translate
           }}</a>
-          <a mat-list-item href="/#contact" (click)="sidenav.close()">{{
+          <a mat-list-item routerLink="/" fragment="contact" (click)="sidenav.close()">{{
             'arpi.menu.contact' | translate
           }}</a>
           <mat-divider></mat-divider>
 
-          <a mat-list-item href="/#order" (click)="sidenav.close()">{{
+          <a mat-list-item routerLink="/" fragment="order" (click)="sidenav.close()">{{
             'arpi.menu.order' | translate
           }}</a>
           <a

@@ -1,4 +1,4 @@
-import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { provideHttpClient, withFetch } from '@angular/common/http';
 
@@ -43,16 +43,18 @@ describe('HeaderComponent', () => {
     expect(buttons[0].getAttribute('aria-pressed')).toBe('false');
   });
 
-  it('gives a selected slide a full interval before advancing', fakeAsync(() => {
+  it('gives a selected slide a full interval before advancing', () => {
+    vi.useFakeTimers();
     component.startAutoSlide();
-    tick(4000);
+    vi.advanceTimersByTime(4000);
     component.selectSlide(2);
-    tick(4999);
+    vi.advanceTimersByTime(4999);
     expect(component.selectedIndex).toBe(2);
 
-    tick(1);
+    vi.advanceTimersByTime(1);
     expect(component.selectedIndex).toBe(3);
 
     fixture.destroy();
-  }));
+    vi.useRealTimers();
+  });
 });

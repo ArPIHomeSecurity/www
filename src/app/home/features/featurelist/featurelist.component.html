@@ -26,7 +26,8 @@
               <a
                 mat-button
                 color="primary"
-                [href]="'#' + feature.link.fragment"
+                routerLink="/"
+                [fragment]="feature.link.fragment"
                 [attr.aria-label]="
                   'arpi.action.learnMoreAbout' | translate: { feature: (feature.title | translate) }
                 "

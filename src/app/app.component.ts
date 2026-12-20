@@ -6,7 +6,7 @@ import {
   inject,
   ChangeDetectionStrategy,
 } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
+import { isPlatformBrowser, ViewportScroller } from '@angular/common';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { MatDialog } from '@angular/material/dialog';
 import { TranslateService } from '@ngx-translate/core';
@@ -48,6 +48,7 @@ export class AppComponent implements AfterViewInit, OnDestroy {
     private translate: TranslateService,
     private dialog: MatDialog,
     private breakpointObserver: BreakpointObserver,
+    private viewportScroller: ViewportScroller,
   ) {
     // this language will be used as a fallback when a translation isn't found in the current language
     translate.setFallbackLang('en');
@@ -58,6 +59,7 @@ export class AppComponent implements AfterViewInit, OnDestroy {
       .observe(['(min-width: 1100px)'])
       .subscribe(result => {
         this.isDesktop = result.matches;
+        this.viewportScroller.setOffset([0, result.matches ? 64 : 56]);
       });
   }
   ngOnDestroy() {
