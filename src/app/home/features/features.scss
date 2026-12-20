@@ -10,13 +10,8 @@
     height: 195px;
     object-fit: none;
   }
-  .card {
-    background-color: rgba(240, 248, 255, 0.26);
-  }
 }
 
 .feature.odd {
-  background: #00aaff;
-  background: -webkit-linear-gradient(to right, #0072ff, #00aaff);
-  background: linear-gradient(to right, #0072ff, #00aaff);
+  background: var(--arpi-indigo-background);
 }

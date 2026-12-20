@@ -1,7 +1,8 @@
 <div class="contact background section-spacing">
   <div class="container">
     <div class="grid">
-      <mat-card class="col-12 col-md-8">
+      <mat-card class="col-12 col-md-8 offset-md-2 tinted-card">
+        <img mat-card-image class="contact-image" src="assets/message.jpg" alt="" loading="lazy" />
         <mat-card-header>
           <mat-card-title>{{ 'arpi.contact.title' | translate }}</mat-card-title>
         </mat-card-header>
@@ -34,24 +35,22 @@
               ></textarea>
             </mat-form-field>
 
-            <button id="submit-message" mat-raised-button color="primary" type="submit">
-              Submit
-            </button>
+            <div class="contact-actions">
+              <button id="submit-message" mat-raised-button color="primary" type="submit">
+                Submit
+              </button>
+              <a
+                mat-stroked-button
+                color="primary"
+                href="https://join.slack.com/t/arpi-security/shared_invite/zt-41h4vjkzq-QYH51ap2jWsiLuQmndVQkQ"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <mat-icon><fa-icon [icon]="slack"></fa-icon></mat-icon>
+                {{ 'arpi.contact.social' | translate }}
+              </a>
+            </div>
           </form>
-        </mat-card-content>
-      </mat-card>
-
-      <mat-card class="col-12 col-md-4 text-center h-100">
-        <mat-card-header>
-          <mat-card-title>{{ 'arpi.contact.social' | translate }}</mat-card-title>
-        </mat-card-header>
-        <mat-card-content>
-          <a
-            href="https://join.slack.com/t/arpi-security/shared_invite/zt-41h4vjkzq-QYH51ap2jWsiLuQmndVQkQ"
-            target="_blank"
-          >
-            <img src="assets/slack_logo.png" alt="Slack" class="img-fluid" />
-          </a>
         </mat-card-content>
       </mat-card>
     </div>

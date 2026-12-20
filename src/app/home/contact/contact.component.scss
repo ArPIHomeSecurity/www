@@ -1,16 +1,19 @@
 .background {
-  background-image: url('/assets/message.jpg');
-  background-size: cover;
-  background-position-x: center;
-  background-position-y: center;
+  background: var(--arpi-orange-background);
 }
 
-.contact {
-  .mat-mdc-card {
-    background-color: rgba(255, 255, 255, 0.8);
-  }
+.contact-image {
+  height: 200px;
+  object-fit: cover;
+  object-position: center 65%;
 }
 
-form:invalid > #submit-message {
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+form:invalid #submit-message {
   pointer-events: none;
 }

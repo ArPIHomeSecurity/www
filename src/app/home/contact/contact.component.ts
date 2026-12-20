@@ -1,5 +1,6 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
+import { faSlack } from '@fortawesome/free-brands-svg-icons';
 
 @Component({
   selector: 'app-contact',
@@ -10,6 +11,7 @@ import { UntypedFormGroup } from '@angular/forms';
 })
 export class ContactComponent implements OnInit {
   public contactForm: UntypedFormGroup = new UntypedFormGroup({});
+  slack = faSlack;
   email = 'Z2tvdmFjczgxQGdtYWlsLmNvbQ==';
 
   constructor() {

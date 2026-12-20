@@ -1,9 +1,11 @@
 .background {
-  background: linear-gradient(to left, #0072ff, #00aaff);
+  padding: 24px 0;
+  background: linear-gradient(to right, #283593, #3f51b5);
 }
 
 .hero-introduction {
   padding: 24px 0;
+  color: #fff;
 }
 
 .hero-introduction h1 {
@@ -65,9 +67,16 @@
   width: 24px;
   height: 4px;
   border-radius: 2px;
-  background: #757575;
+  background: #c5cae9;
 }
 
 .slide-indicator.active span {
-  background: #3f51b5;
+  width: 32px;
+  background: #fff;
+}
+
+.slide-indicator:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+  border-radius: 4px;
 }

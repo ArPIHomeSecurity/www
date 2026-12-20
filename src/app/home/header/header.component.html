@@ -2,62 +2,58 @@
   <div class="container">
     <div class="grid">
       <div class="col-12">
-        <mat-card>
-          <mat-card-content>
-            <div class="hero-introduction">
-              <h1>{{ 'arpi.home.hero.title' | translate }}</h1>
-              <p>{{ 'arpi.home.hero.description' | translate }}</p>
-              <div class="hero-actions">
-                <a mat-flat-button color="primary" routerLink="/" fragment="features">
-                  {{ 'arpi.home.hero.explore' | translate }}
-                </a>
-                <a mat-stroked-button routerLink="/" fragment="order">
-                  {{ 'arpi.home.hero.order' | translate }}
-                </a>
-              </div>
-            </div>
+        <div class="hero-introduction">
+          <h1>{{ 'arpi.home.hero.title' | translate }}</h1>
+          <p>{{ 'arpi.home.hero.description' | translate }}</p>
+          <div class="hero-actions">
+            <a mat-flat-button routerLink="/" fragment="features">
+              {{ 'arpi.home.hero.explore' | translate }}
+            </a>
+            <a mat-flat-button color="accent" routerLink="/" fragment="order">
+              {{ 'arpi.home.hero.order' | translate }}
+            </a>
+          </div>
+        </div>
 
-            <section class="carousel" [attr.aria-label]="'arpi.home.hero.slides' | translate">
-              <div class="slide">
-                <img
-                  [src]="'assets/header/' + slides[selectedIndex] + '.jpg'"
-                  alt=""
-                  (load)="startAutoSlide()"
-                  class="header-image"
-                />
-                <div
-                  class="slide-caption"
-                  [attr.aria-live]="isPlaying ? 'off' : 'polite'"
-                  aria-atomic="true"
-                >
-                  <h2>{{ 'arpi.home.' + slides[selectedIndex] + '.title' | translate }}</h2>
-                  <p>{{ 'arpi.home.' + slides[selectedIndex] + '.description' | translate }}</p>
-                </div>
-              </div>
-              <div
-                class="carousel-controls"
-                role="group"
-                [attr.aria-label]="'arpi.home.hero.slides' | translate"
+        <section class="carousel" [attr.aria-label]="'arpi.home.hero.slides' | translate">
+          <div class="slide">
+            <img
+              [src]="'assets/header/' + slides[selectedIndex] + '.jpg'"
+              alt=""
+              (load)="startAutoSlide()"
+              class="header-image"
+            />
+            <div
+              class="slide-caption"
+              [attr.aria-live]="isPlaying ? 'off' : 'polite'"
+              aria-atomic="true"
+            >
+              <h2>{{ 'arpi.home.' + slides[selectedIndex] + '.title' | translate }}</h2>
+              <p>{{ 'arpi.home.' + slides[selectedIndex] + '.description' | translate }}</p>
+            </div>
+          </div>
+          <div
+            class="carousel-controls"
+            role="group"
+            [attr.aria-label]="'arpi.home.hero.slides' | translate"
+          >
+            @for (slide of slides; track slide; let index = $index) {
+              <button
+                type="button"
+                class="slide-indicator"
+                [class.active]="index === selectedIndex"
+                [attr.aria-pressed]="index === selectedIndex"
+                [attr.aria-label]="
+                  'arpi.home.hero.showSlide'
+                    | translate: { title: ('arpi.home.' + slide + '.title' | translate) }
+                "
+                (click)="selectSlide(index)"
               >
-                @for (slide of slides; track slide; let index = $index) {
-                  <button
-                    type="button"
-                    class="slide-indicator"
-                    [class.active]="index === selectedIndex"
-                    [attr.aria-pressed]="index === selectedIndex"
-                    [attr.aria-label]="
-                      'arpi.home.hero.showSlide'
-                        | translate: { title: ('arpi.home.' + slide + '.title' | translate) }
-                    "
-                    (click)="selectSlide(index)"
-                  >
-                    <span aria-hidden="true"></span>
-                  </button>
-                }
-              </div>
-            </section>
-          </mat-card-content>
-        </mat-card>
+                <span aria-hidden="true"></span>
+              </button>
+            }
+          </div>
+        </section>
       </div>
     </div>
   </div>

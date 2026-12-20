@@ -32,4 +32,13 @@ describe('ContactComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('offers the Slack invitation with a translated label', () => {
+    const link: HTMLAnchorElement = fixture.nativeElement.querySelector(
+      'a[href^="https://join.slack.com/"]',
+    );
+
+    expect(link.textContent?.trim()).toBe('arpi.contact.social');
+    expect(link.target).toBe('_blank');
+  });
 });

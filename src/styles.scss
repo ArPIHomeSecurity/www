@@ -6,6 +6,34 @@
 
 @import './grids.css';
 
+$arpi-theme: mat.m2-define-light-theme(
+  (
+    color: (
+      primary: mat.m2-define-palette(mat.$m2-indigo-palette, 500, 100, 800),
+      accent: mat.m2-define-palette(mat.$m2-orange-palette, A400, A100, A700),
+      warn: mat.m2-define-palette(mat.$m2-red-palette),
+    ),
+    typography: mat.m2-define-typography-config(),
+    density: 0,
+  )
+);
+
+@include mat.core();
+@include mat.all-component-themes($arpi-theme);
+
+:root {
+  --arpi-indigo-background: linear-gradient(
+    to right,
+    #{mat.m2-get-color-from-palette(mat.$m2-indigo-palette, 100)},
+    #{mat.m2-get-color-from-palette(mat.$m2-indigo-palette, 50)}
+  );
+  --arpi-orange-background: linear-gradient(
+    to right,
+    #{mat.m2-get-color-from-palette(mat.$m2-orange-palette, 200)},
+    #{mat.m2-get-color-from-palette(mat.$m2-orange-palette, 50)}
+  );
+}
+
 .ks-modal-gallery-backdrop {
   background: #000 !important;
   opacity: 0.85 !important;
@@ -15,8 +43,6 @@
   z-index: 90000 !important;
 }
 
-/* You can add global styles to this file, and also import other style files */
-@import '@angular/material/prebuilt-themes/indigo-pink.css';
 html,
 body {
   height: 100%;
@@ -43,6 +69,14 @@ app-main .section-heading {
   margin: 0 0 24px;
   font-size: 1.5rem;
   line-height: 2rem;
+}
+
+app-main .tinted-card {
+  @include mat.card-overrides(
+    (
+      elevated-container-color: rgba(255, 255, 255, 0.82),
+    )
+  );
 }
 
 app-main .section-spacing h3 {

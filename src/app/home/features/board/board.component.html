@@ -13,7 +13,7 @@
       let odd = $odd;
       let even = $even
     ) {
-      <div class="grid" [ngClass]="{ 'odd text-light': odd, feature: true, even: even }">
+      <div class="grid" [ngClass]="{ odd: odd, feature: true, even: even }">
         <div class="col-12 col-md-4 description">
           <h3>{{ 'arpi.features.' + feature.title + '.title' | translate }}</h3>
           <p>{{ 'arpi.features.' + feature.title + '.description' | translate }}</p>
