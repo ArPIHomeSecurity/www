@@ -10,6 +10,7 @@ import { MatListModule } from '@angular/material/list';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatDialogModule } from '@angular/material/dialog';
 
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
@@ -20,6 +21,8 @@ import { ShareComponent } from './share/share.component';
 import { FooterComponent } from './home/footer/footer.component';
 import { AppRoutingModule } from './app-routing.module';
 import { ShareButtons } from 'ngx-sharebuttons/buttons';
+import { provideShareButtonsOptions } from 'ngx-sharebuttons';
+import { shareIcons } from 'ngx-sharebuttons/icons';
 
 // Import icons used in child components
 import { faGithub } from '@fortawesome/free-brands-svg-icons';
@@ -41,6 +44,7 @@ describe('AppComponent', () => {
         MatMenuModule,
         MatSidenavModule,
         MatToolbarModule,
+        MatDialogModule,
         NoopAnimationsModule,
         ShareButtons,
         TranslatePipe,
@@ -50,6 +54,7 @@ describe('AppComponent', () => {
         provideTestTranslations(),
         provideHttpClient(withFetch()),
         provideRouter([]),
+        provideShareButtonsOptions(shareIcons()),
       ],
     }).compileComponents();
 

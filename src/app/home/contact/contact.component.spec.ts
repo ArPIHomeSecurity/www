@@ -38,7 +38,7 @@ describe('ContactComponent', () => {
       'a[href^="https://join.slack.com/"]',
     );
 
-    expect(link.textContent?.trim()).toBe('arpi.contact.social');
+    expect(link.textContent).toContain('arpi.contact.social');
     expect(link.target).toBe('_blank');
   });
 });

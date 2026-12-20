@@ -3,6 +3,9 @@ import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { provideHttpClient, withFetch } from '@angular/common/http';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
@@ -30,6 +33,9 @@ describe('ShareComponent', () => {
         LazyLoadImageModule,
         FontAwesomeModule,
         ShareButtons,
+        MatDialogModule,
+        MatButtonModule,
+        MatIconModule,
       ],
       providers: [
         {

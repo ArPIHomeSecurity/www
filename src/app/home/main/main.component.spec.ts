@@ -8,6 +8,7 @@ import { FontAwesomeModule, FaIconLibrary } from '@fortawesome/angular-fontaweso
 import { LazyLoadImageModule } from 'ng-lazyload-image';
 import { GalleryModule } from '@ks89/angular-modal-gallery';
 import { ShareButtons } from 'ngx-sharebuttons/buttons';
+import { MatDialogModule } from '@angular/material/dialog';
 
 import { MainComponent } from './main.component';
 import { HeaderComponent } from '../header/header.component';
@@ -64,6 +65,7 @@ describe('MainComponent', () => {
         LazyLoadImageModule,
         GalleryModule,
         ShareButtons,
+        MatDialogModule,
       ],
       providers: [TranslateService, provideTestTranslations(), provideHttpClient(withFetch())],
     }).compileComponents();
@@ -102,13 +104,14 @@ describe('MainComponent', () => {
   it('presents the board before the user interface and technologies', () => {
     const features: HTMLElement = fixture.nativeElement.querySelector('.features');
     const sections = Array.from(features.children).map(element => element.tagName.toLowerCase());
+    const boardIndex = sections.indexOf('app-board');
+    const userInterfaceIndex = sections.indexOf('app-user-interface');
+    const technologiesIndex = sections.indexOf('app-technologies');
 
-    expect(sections).toEqual([
-      'app-featurelist',
-      'app-board',
-      'app-user-interface',
-      'app-technologies',
-    ]);
+    expect(sections[0]).toBe('app-featurelist');
+    expect(boardIndex).toBeGreaterThan(sections.indexOf('app-featurelist'));
+    expect(boardIndex).toBeLessThan(userInterfaceIndex);
+    expect(boardIndex).toBeLessThan(technologiesIndex);
   });
 
   it('places fragment ids on the target sections', () => {

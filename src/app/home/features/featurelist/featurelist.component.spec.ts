@@ -2,6 +2,7 @@ import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { provideHttpClient, withFetch } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { provideRouter, RouterLink } from '@angular/router';
 
 import { provideTestTranslations } from '../../../../testing/translate-testing';
 import { FeatureListComponent } from './featurelist.component';
@@ -12,8 +13,13 @@ describe('FeatureListComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [FeatureListComponent],
-      imports: [TranslatePipe],
-      providers: [TranslateService, provideTestTranslations(), provideHttpClient(withFetch())],
+      imports: [TranslatePipe, RouterLink],
+      providers: [
+        TranslateService,
+        provideTestTranslations(),
+        provideHttpClient(withFetch()),
+        provideRouter([]),
+      ],
       schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
 
@@ -33,9 +39,9 @@ describe('FeatureListComponent', () => {
       'https://docs.arpi-security.info/en/latest/end_users/areas/',
       'https://docs.arpi-security.info/en/latest/end_users/zones/#edit-zone',
       'https://docs.arpi-security.info/en/latest/end_users/zigbee/',
-      '#board-outputs',
+      '/#board-outputs',
       'https://docs.arpi-security.info/en/latest/end_users/notifications/#subscriptions',
-      '#board-ups',
+      '/#board-ups',
     ]);
   });
 
@@ -45,7 +51,7 @@ describe('FeatureListComponent', () => {
     );
 
     for (const link of links) {
-      if (link.getAttribute('href')?.startsWith('#')) {
+      if (link.getAttribute('href')?.startsWith('/#')) {
         expect(link.target).toBe('');
       } else {
         expect(link.target).toBe('_blank');

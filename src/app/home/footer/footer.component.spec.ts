@@ -71,13 +71,13 @@ describe('FooterComponent', () => {
       width: '400px',
       disableClose: true,
     });
+  });
 
-    it('keeps Slack available in the footer', () => {
-      const slack: HTMLAnchorElement = fixture.nativeElement.querySelector(
-        'a[href="https://arpi-security.slack.com/"]',
-      );
-      expect(slack.target).toBe('_blank');
-      expect(slack.rel).toBe('noopener noreferrer');
-    });
+  it('keeps Slack available in the footer', () => {
+    const slack: HTMLAnchorElement = fixture.nativeElement.querySelector(
+      'a[href="https://arpi-security.slack.com/"]',
+    );
+    expect(slack.target).toBe('_blank');
+    expect(slack.rel).toBe('noopener noreferrer');
   });
 });
