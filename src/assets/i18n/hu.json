@@ -3,6 +3,9 @@
   "arpi.title.short": "ArPI",
 
   "arpi.action.close": "Bezárás",
+  "arpi.action.learnMore": "További információ",
+  "arpi.action.learnMoreAbout": "További információ: {{ feature }}",
+  "arpi.action.learnMoreAboutNewTab": "További információ: {{ feature }} (új lapon nyílik meg)",
 
   "arpi.menu.features": "Funkciók",
   "arpi.menu.user_interface": "Felhasználói felület",

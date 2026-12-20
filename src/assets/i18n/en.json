@@ -5,6 +5,9 @@
   "arpi.action.open": "Open",
   "arpi.action.view": "View",
   "arpi.action.close": "Close",
+  "arpi.action.learnMore": "Learn more",
+  "arpi.action.learnMoreAbout": "Learn more about {{ feature }}",
+  "arpi.action.learnMoreAboutNewTab": "Learn more about {{ feature }} (opens in a new tab)",
 
   "arpi.menu.features": "Features",
   "arpi.menu.user_interface": "User interface",

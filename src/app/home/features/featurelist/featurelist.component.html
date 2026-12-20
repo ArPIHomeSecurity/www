@@ -18,9 +18,40 @@
               {{ feature.title | translate }}
             </mat-card-title>
           </mat-card-header>
-          <mat-card-content>
+          <mat-card-content class="h-100">
             <p>{{ feature.description | translate }}</p>
           </mat-card-content>
+          <mat-card-actions align="end">
+            @if (feature.link.kind === 'board') {
+              <a
+                mat-button
+                color="primary"
+                [href]="'#' + feature.link.fragment"
+                [attr.aria-label]="
+                  'arpi.action.learnMoreAbout' | translate: { feature: (feature.title | translate) }
+                "
+              >
+                {{ 'arpi.action.learnMore' | translate }}
+              </a>
+            } @else {
+              <a
+                mat-button
+                color="primary"
+                [href]="feature.link.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                [attr.aria-label]="
+                  'arpi.action.learnMoreAboutNewTab'
+                    | translate: { feature: (feature.title | translate) }
+                "
+              >
+                {{ 'arpi.action.learnMore' | translate }}
+                <mat-icon fontSet="material-symbols-outlined" iconPositionEnd aria-hidden="true"
+                  >open_in_new</mat-icon
+                >
+              </a>
+            }
+          </mat-card-actions>
         </mat-card>
       }
     </div>

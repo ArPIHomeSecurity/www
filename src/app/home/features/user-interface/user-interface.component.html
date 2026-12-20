@@ -62,16 +62,22 @@
         <mat-divider></mat-divider>
         <mat-card-actions align="end">
           <a
-            matButton="filled"
+            mat-button
             color="primary"
             href="https://docs.arpi-security.info/en/latest/end_users/simulator/"
             target="_blank"
           >
             {{ 'arpi.features.simulator.link' | translate }}
+            <mat-icon fontSet="material-symbols-outlined" iconPositionEnd aria-hidden="true"
+              >open_in_new</mat-icon
+            >
           </a>
           &nbsp;
-          <a matButton="filled" color="primary" href="https://app.arpi-security.info/" target="app">
+          <a mat-button color="primary" href="https://app.arpi-security.info/" target="app">
             {{ 'arpi.action.open' | translate }}
+            <mat-icon fontSet="material-symbols-outlined" iconPositionEnd aria-hidden="true"
+              >open_in_new</mat-icon
+            >
           </a>
         </mat-card-actions>
       </mat-card>
@@ -103,12 +109,15 @@
         <mat-divider></mat-divider>
         <mat-card-actions align="end">
           <a
-            matButton="filled"
+            mat-button
             color="primary"
             href="https://play.google.com/store/apps/details?id=com.arpi.webapplication"
             target="google-play"
           >
             {{ 'arpi.action.open' | translate }}
+            <mat-icon fontSet="material-symbols-outlined" iconPositionEnd aria-hidden="true"
+              >open_in_new</mat-icon
+            >
           </a>
         </mat-card-actions>
       </mat-card>
@@ -126,13 +135,11 @@
         </mat-card-content>
         <mat-divider></mat-divider>
         <mat-card-actions align="end">
-          <a
-            matButton="filled"
-            color="primary"
-            href="https://demo.arpi-security.info/"
-            target="_blank"
-          >
+          <a mat-button color="primary" href="https://demo.arpi-security.info/" target="_blank">
             {{ 'arpi.action.open' | translate }}
+            <mat-icon fontSet="material-symbols-outlined" iconPositionEnd aria-hidden="true"
+              >open_in_new</mat-icon
+            >
           </a>
         </mat-card-actions>
       </mat-card>

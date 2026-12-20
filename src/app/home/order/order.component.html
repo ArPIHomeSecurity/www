@@ -16,18 +16,20 @@
           </div>
         </mat-card-content>
         <mat-card-actions align="end" class="order-actions">
-          <a mat-raised-button color="accent" routerLink="/" fragment="contact">
+          <a mat-button color="primary" routerLink="/" fragment="contact">
             {{ 'arpi.menu.contact' | translate }}
           </a>
           <a
-            mat-flat-button
-            color="accent"
+            mat-button
+            color="primary"
             href="https://www.tindie.com/products/gkovacs81/arpi-board-v30/"
             target="_blank"
             rel="noopener noreferrer"
           >
-            <fa-icon [icon]="faLink" aria-hidden="true"></fa-icon>
             {{ 'arpi.order.external' | translate }}
+            <mat-icon fontSet="material-symbols-outlined" iconPositionEnd aria-hidden="true"
+              >open_in_new</mat-icon
+            >
           </a>
         </mat-card-actions>
       </mat-card>
