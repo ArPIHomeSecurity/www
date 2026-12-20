@@ -6,13 +6,13 @@
   "organization": "ArPIHomeSecurity",
   "repository": "https://github.com/ArPIHomeSecurity",
   "documentation": "https://docs.arpi-security.info/en/latest/developers/",
-  "release_notes": "https://github.com/ArPIHomeSecurity/arpi_server/releases/tag/v2.2.0",
+  "release_notes": "https://github.com/ArPIHomeSecurity/arpi_server/releases/tag/2.2.0",
   "product_capability": {
     "name": "mcp-support",
     "status": "available_in_product",
     "since": "v2.2.0",
     "deployment": "self-hosted",
-    "summary": "ArPI Home Security software exposes an MCP server on the user's own deployment, allowing AI assistants to interact with their personal security system.",
+    "summary": "ArPI Home Security software includes MCP integration for self-hosted deployments, allowing compatible AI assistants to interact with the user's security system.",
     "setup_documentation": "https://docs.arpi-security.info/en/latest/developers/"
   },
   "discovery": {

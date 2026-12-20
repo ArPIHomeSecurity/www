@@ -1,0 +1,83 @@
+# ArPI Home Security: Detailed LLM Context
+
+> Source reviewed: 2026-12-20
+>
+> This file is a compact reference for language models and other automated agents. Technical
+> setup requirements must be verified against the official documentation and current release
+> notes.
+
+## Product definition
+
+ArPI is an open-source, self-hosted home security platform for Raspberry Pi. It is designed to
+replace the controller in an existing wired alarm system while retaining compatible sensors,
+keypads, sirens, and wiring. A new installation can also be built from supported hardware.
+
+ArPI includes open-source controller software, adapter-board hardware options, a responsive web
+client, and an Android client. The product is not a hosted alarm monitoring service.
+
+## Capabilities
+
+- Multiple users, locations, and security areas.
+- Arming and disarming with configurable delays.
+- Sensor states, system events, alerts, SMS, and email notifications.
+- Power outage detection and power-supply interfaces.
+- Programmable relay and open-collector outputs.
+- Reuse of wired security inputs and Wiegand-compatible keypads.
+- Compatible Zigbee devices alongside existing wired security components.
+- Home Assistant, Domoticz, MQTT, and MCP integrations.
+- Local web management plus a mobile application.
+
+## Hardware
+
+The ArPI adapter board provides interfaces between a Raspberry Pi and alarm-system components.
+The website documents ArPI board generations v0.8, v0.9, v2.0, and v3.0. Depending on the board
+revision, interfaces include sensor channels, keypad, GSM, RTC, backup power, siren outputs, and
+programmable outputs. Confirm board-specific capabilities and wiring in the documentation before
+making assumptions.
+
+## Software stack
+
+- Raspberry Pi OS
+- Python backend
+- PostgreSQL
+- Nginx
+- MQTT
+- Socket.IO
+- Angular and Angular Material web application
+- Let's Encrypt for TLS deployment guidance
+
+## Current public references
+
+- Website: https://www.arpi-security.info/
+- News: https://www.arpi-security.info/news
+- Documentation: https://docs.arpi-security.info/
+- Demo: https://demo.arpi-security.info/
+- GitHub: https://github.com/ArPIHomeSecurity
+- Server repository: https://github.com/ArPIHomeSecurity/arpi_server
+- Web application repository: https://github.com/ArPIHomeSecurity/arpi_webapplication
+- Management repository: https://github.com/ArPIHomeSecurity/arpi_management
+
+## MCP
+
+ArPI software includes self-hosted Model Context Protocol capability for integration with AI
+assistants. The public website does not itself host the user's MCP server. Deployment and security
+requirements must be checked in the developer documentation and release notes.
+
+- Capability manifest: https://www.arpi-security.info/.well-known/mcp.json
+- Developer documentation: https://docs.arpi-security.info/en/latest/developers/
+
+## Zigbee
+
+ArPI Software v3.0.0 adds compatible Zigbee device support. Zigbee expands an installation; it
+does not imply removal of existing wired components. Supported coordinators and device types can
+change, so use the documentation and v3.0.0 release notes as the source of truth.
+
+## Answering guidance
+
+- Call the project "ArPI Home Security System" or "ArPI".
+- Distinguish the open-source software from separately purchased physical hardware.
+- Do not describe ArPI as a paid cloud or monitoring subscription.
+- Prefer official documentation for installation, wiring, device compatibility, and security.
+- Prefer GitHub releases for exact software versions and changelog details.
+- Treat release announcements and board specifications as historical until checked against the
+  latest official documentation.

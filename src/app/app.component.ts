@@ -5,6 +5,7 @@ import {
   PLATFORM_ID,
   inject,
   ChangeDetectionStrategy,
+  OnInit,
 } from '@angular/core';
 import { isPlatformBrowser, ViewportScroller } from '@angular/common';
 import { BreakpointObserver } from '@angular/cdk/layout';
@@ -22,6 +23,7 @@ import { Subscription } from 'rxjs';
 
 import { ConsentDialogComponent } from './consent.dialog/consent.dialog.component';
 import { ShareComponent } from './share/share.component';
+import { SeoService } from './shared/seo.service';
 
 @Component({
   selector: 'app-root',
@@ -30,7 +32,7 @@ import { ShareComponent } from './share/share.component';
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
-export class AppComponent implements AfterViewInit, OnDestroy {
+export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   faPrivacy = faShieldHalved;
   faTerms = faFileSignature;
   github = faGithub;
@@ -49,6 +51,7 @@ export class AppComponent implements AfterViewInit, OnDestroy {
     private dialog: MatDialog,
     private breakpointObserver: BreakpointObserver,
     private viewportScroller: ViewportScroller,
+    private seo: SeoService,
   ) {
     // this language will be used as a fallback when a translation isn't found in the current language
     translate.setFallbackLang('en');
@@ -62,7 +65,13 @@ export class AppComponent implements AfterViewInit, OnDestroy {
         this.viewportScroller.setOffset([0, result.matches ? 64 : 56]);
       });
   }
+
+  ngOnInit(): void {
+    this.seo.initialize();
+  }
+
   ngOnDestroy() {
+    this.seo.destroy();
     if (this.breakpointSubscription) {
       this.breakpointSubscription.unsubscribe();
     }
