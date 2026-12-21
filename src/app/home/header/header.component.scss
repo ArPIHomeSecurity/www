@@ -1,3 +1,5 @@
+@use '../../shared/carousel';
+
 .background {
   padding: 24px 0;
   background: linear-gradient(to right, #283593, #3f51b5);
@@ -18,65 +20,15 @@
   gap: 8px;
 }
 
-.slide {
-  position: relative;
-}
-
 .header-image {
-  display: block;
-  width: 100%;
   aspect-ratio: 1920 / 900;
   min-height: 220px;
-  object-fit: cover;
-}
-
-.slide-caption {
-  position: absolute;
-  bottom: 16px;
-  left: 16px;
-  right: 16px;
-  width: fit-content;
-  padding: 12px 16px;
-  background: rgba(0, 0, 0, 0.8);
-  color: #fff;
-}
-
-.slide-caption h2,
-.slide-caption p {
-  margin: 0;
-}
-
-.carousel-controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.slide-indicator {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-}
-
-.slide-indicator span {
-  width: 24px;
-  height: 4px;
-  border-radius: 2px;
-  background: #c5cae9;
 }
 
 .slide-indicator.active span {
-  width: 32px;
   background: #fff;
 }
 
 .slide-indicator:focus-visible {
   outline: 2px solid #fff;
-  outline-offset: -2px;
-  border-radius: 4px;
 }

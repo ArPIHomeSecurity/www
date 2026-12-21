@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, NgZone } from '@angular/core';
-import { interval, Subject, takeUntil } from 'rxjs';
+import { DOCUMENT } from '@angular/common';
+import { ChangeDetectionStrategy, Component, Inject, NgZone, OnDestroy } from '@angular/core';
+import { interval, Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-user-interface',
@@ -8,81 +9,72 @@ import { interval, Subject, takeUntil } from 'rxjs';
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
-export class UserInterfaceComponent {
-  tabs = [
+export class UserInterfaceComponent implements OnDestroy {
+  slides = [
     {
-      img: 'assets/screenshot-home-01.png',
+      id: 'control',
+      image: 'assets/screenshot-control.jpg',
       alt: 'ArPI home security system dashboard - real-time monitoring interface',
-      loaded: false,
     },
     {
-      img: 'assets/screenshot-home-02.png',
-      alt: 'ArPI security system home screen - status overview and controls',
-      loaded: false,
-    },
-    {
-      img: 'assets/screenshot-sensor-01.png',
+      id: 'sensors',
+      image: 'assets/screenshot-sensors.jpg',
       alt: 'ArPI sensor management interface - configure and monitor security sensors',
-      loaded: false,
     },
     {
-      img: 'assets/screenshot-zone-01.png',
+      id: 'zones',
+      image: 'assets/screenshot-zones.jpg',
       alt: 'ArPI zone configuration - security zones and area management',
-      loaded: false,
     },
     {
-      img: 'assets/screenshot-menu-01.png',
-      alt: 'ArPI navigation menu - system settings and configuration options',
-      loaded: false,
-    },
-    {
-      img: 'assets/screenshot-area-01.png',
+      id: 'areas',
+      image: 'assets/screenshot-areas.jpg',
       alt: 'ArPI area management - security area configuration and monitoring',
-      loaded: false,
     },
   ];
   selectedIndex = 0;
-  private destroy$ = new Subject<void>();
+  isPlaying = true;
   private autoSlideStarted = false;
+  private slideTimer?: Subscription;
 
-  constructor(private ngZone: NgZone) {}
+  constructor(
+    @Inject(DOCUMENT) private document: Document,
+    private ngZone: NgZone,
+  ) {}
 
   startAutoSlide() {
-    if (!this.autoSlideStarted) {
-      this.autoSlideStarted = true;
-      this.ngZone.runOutsideAngular(() => {
-        interval(5000)
-          .pipe(takeUntil(this.destroy$))
-          .subscribe(() => {
-            const nextIndex = (this.selectedIndex + 1) % this.tabs.length;
-            const nextImgObj = this.tabs[nextIndex];
+    if (this.autoSlideStarted) {
+      return;
+    }
 
-            if (!nextImgObj.loaded) {
-              const nextImg = new Image();
-              nextImg.src = nextImgObj.img;
-              nextImg.onload = () => {
-                this.ngZone.run(() => {
-                  nextImgObj.loaded = true;
-                  this.selectedIndex = this.tabs.indexOf(nextImgObj);
-                });
-              };
-            } else {
-              this.ngZone.run(() => {
-                this.selectedIndex = nextIndex;
-              });
-            }
-          });
-      });
+    this.autoSlideStarted = true;
+    if (this.document.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      this.isPlaying = false;
+      return;
+    }
+
+    this.startTimer();
+  }
+
+  selectSlide(index: number) {
+    this.selectedIndex = index;
+    if (this.slideTimer) {
+      this.startTimer();
     }
   }
 
-  ngOnDestroy() {
-    this.destroy$.next();
-    this.destroy$.complete();
+  private startTimer() {
+    this.slideTimer?.unsubscribe();
+    this.ngZone.runOutsideAngular(() => {
+      this.slideTimer = interval(5000).subscribe(() => {
+        this.ngZone.run(() => {
+          this.selectedIndex = (this.selectedIndex + 1) % this.slides.length;
+        });
+      });
+    });
   }
 
-  imageLoaded(event: Event) {
-    // we need to start auto sliding here, otherwise the development server has a timeout issue
-    this.startAutoSlide();
+  ngOnDestroy() {
+    this.slideTimer?.unsubscribe();
   }
 }

@@ -1,145 +1,246 @@
 <div class="feature even section-spacing">
   <div class="container">
     <div class="grid">
-      <h2 class="col-12 section-heading">
-        {{ 'arpi.features.ui.title' | translate }}
-      </h2>
+      <div class="col-12 col-lg-8">
+        <p>{{ 'arpi.features.ui.eyebrow' | translate }}</p>
+        <h2 class="section-heading">{{ 'arpi.features.ui.title' | translate }}</h2>
+        <p class="mat-body-1">{{ 'arpi.features.ui.description' | translate }}</p>
+      </div>
     </div>
 
     <div class="grid">
-      <mat-card class="col-12 tinted-card">
+      <mat-card class="col-12 interface-showcase" appearance="outlined">
         <mat-card-content>
-          <div class="grid">
-            <div class="col-12 col-md-6">
-              <mat-tab-group dynamicHeight [(selectedIndex)]="selectedIndex" mat-stretch-tabs>
-                @for (tab of tabs; track tab) {
-                  <mat-tab class="text-center">
-                    <div class="w-100 h-100 text-center">
-                      <img
-                        [src]="tab.img"
-                        class="screenshot-image"
-                        [alt]="tab.alt"
-                        loading="lazy"
-                        (load)="imageLoaded($event)"
-                      />
-                    </div>
-                  </mat-tab>
-                }
-              </mat-tab-group>
+          <section class="carousel" [attr.aria-label]="'arpi.features.ui.screenshots' | translate">
+            <div class="slide">
+              <img
+                [src]="slides[selectedIndex].image"
+                class="carousel-image"
+                [alt]="slides[selectedIndex].alt"
+                width="1280"
+                height="800"
+                loading="lazy"
+                (load)="startAutoSlide()"
+              />
+              <div
+                class="slide-caption"
+                [attr.aria-live]="isPlaying ? 'off' : 'polite'"
+                aria-atomic="true"
+              >
+                <h3>
+                  {{ 'arpi.features.ui.slides.' + slides[selectedIndex].id + '.title' | translate }}
+                </h3>
+                <p>
+                  {{
+                    'arpi.features.ui.slides.' + slides[selectedIndex].id + '.description'
+                      | translate
+                  }}
+                </p>
+              </div>
             </div>
+            <div
+              class="carousel-controls"
+              role="group"
+              [attr.aria-label]="'arpi.features.ui.screenshots' | translate"
+            >
+              @for (slide of slides; track slide.id; let index = $index) {
+                <button
+                  type="button"
+                  class="slide-indicator"
+                  [class.active]="index === selectedIndex"
+                  [attr.aria-pressed]="index === selectedIndex"
+                  [attr.aria-label]="
+                    'arpi.features.ui.showSlide'
+                      | translate
+                        : {
+                            title: ('arpi.features.ui.slides.' + slide.id + '.title' | translate),
+                          }
+                  "
+                  (click)="selectSlide(index)"
+                >
+                  <span aria-hidden="true"></span>
+                </button>
+              }
+            </div>
+          </section>
 
-            <div class="col-12 col-md-6">
-              <p>{{ 'arpi.features.ui.description' | translate }}</p>
-              <ul>
-                <li>{{ 'arpi.features.ui.feature1' | translate }}</li>
-                <li>{{ 'arpi.features.ui.feature2' | translate }}</li>
-                <li>{{ 'arpi.features.ui.feature3' | translate }}</li>
-                <li>{{ 'arpi.features.ui.feature4' | translate }}</li>
-                <li>{{ 'arpi.features.ui.feature5' | translate }}</li>
-              </ul>
-            </div>
+          <div class="grid interface-highlights">
+            <mat-card-header class="col-12 col-md-4">
+              <mat-icon
+                mat-card-avatar
+                class="card-title-icon"
+                color="primary"
+                fontSet="material-symbols-outlined"
+                aria-hidden="true"
+              >
+                devices
+              </mat-icon>
+              <h3 mat-card-title>{{ 'arpi.features.ui.responsive.title' | translate }}</h3>
+              <mat-card-subtitle>
+                {{ 'arpi.features.ui.responsive.description' | translate }}
+              </mat-card-subtitle>
+            </mat-card-header>
+            <mat-card-header class="col-12 col-md-4">
+              <mat-icon
+                mat-card-avatar
+                class="card-title-icon"
+                color="accent"
+                fontSet="material-symbols-outlined"
+                aria-hidden="true"
+              >
+                groups
+              </mat-icon>
+              <h3 mat-card-title>{{ 'arpi.features.ui.access.title' | translate }}</h3>
+              <mat-card-subtitle>
+                {{ 'arpi.features.ui.access.description' | translate }}
+              </mat-card-subtitle>
+            </mat-card-header>
+            <mat-card-header class="col-12 col-md-4">
+              <mat-icon
+                mat-card-avatar
+                class="card-title-icon"
+                color="primary"
+                fontSet="material-symbols-outlined"
+                aria-hidden="true"
+              >
+                dark_mode
+              </mat-icon>
+              <h3 mat-card-title>{{ 'arpi.features.ui.theme.title' | translate }}</h3>
+              <mat-card-subtitle>
+                {{ 'arpi.features.ui.theme.description' | translate }}
+              </mat-card-subtitle>
+            </mat-card-header>
           </div>
         </mat-card-content>
       </mat-card>
 
-      <mat-card class="col-12 col-md-6 col-lg-4">
-        <mat-card-content class="h-100">
-          <h3>{{ 'arpi.features.web.title' | translate }}</h3>
+      <mat-card class="col-12 col-md-4 platform-card">
+        <mat-card-header>
+          <mat-icon
+            mat-card-avatar
+            class="card-title-icon"
+            color="primary"
+            fontSet="material-symbols-outlined"
+            aria-hidden="true"
+          >
+            language
+          </mat-icon>
+          <mat-card-title>{{ 'arpi.features.web.title' | translate }}</mat-card-title>
+          <mat-card-subtitle>{{ 'arpi.features.web.subtitle' | translate }}</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <p>{{ 'arpi.features.web.description' | translate }}</p>
           <div class="text-center">
-            <p>{{ 'arpi.features.web.description' | translate }}</p>
             <img
-              id="web-application-icon"
+              class="platform-image img-fluid"
               src="assets/icon-256.webp"
-              alt="ARPI Web Application"
-              class="w-100"
+              alt=""
+              loading="lazy"
             />
-            <p class="text-justify">
-              {{ 'arpi.features.simulator.description' | translate }}
-              <br />
-            </p>
           </div>
         </mat-card-content>
-        <mat-divider></mat-divider>
         <mat-card-actions align="end">
           <a
             mat-button
             color="primary"
-            href="https://docs.arpi-security.info/en/latest/end_users/simulator/"
+            href="https://app.arpi-security.info/"
             target="_blank"
+            rel="noopener noreferrer"
           >
-            {{ 'arpi.features.simulator.link' | translate }}
-            <mat-icon fontSet="material-symbols-outlined" iconPositionEnd aria-hidden="true"
-              >open_in_new</mat-icon
-            >
-          </a>
-          &nbsp;
-          <a mat-button color="primary" href="https://app.arpi-security.info/" target="app">
-            {{ 'arpi.action.open' | translate }}
-            <mat-icon fontSet="material-symbols-outlined" iconPositionEnd aria-hidden="true"
-              >open_in_new</mat-icon
-            >
+            {{ 'arpi.features.web.open' | translate }}
+            <mat-icon fontSet="material-symbols-outlined" iconPositionEnd aria-hidden="true">
+              open_in_new
+            </mat-icon>
           </a>
         </mat-card-actions>
       </mat-card>
 
-      <mat-card class="col-12 col-md-6 col-lg-4">
-        <mat-card-content class="h-100">
-          <h3>{{ 'arpi.features.android.title' | translate }}</h3>
+      <mat-card class="col-12 col-md-4 platform-card">
+        <mat-card-header>
+          <mat-icon
+            mat-card-avatar
+            class="card-title-icon"
+            color="accent"
+            fontSet="material-symbols-outlined"
+            aria-hidden="true"
+          >
+            phone_android
+          </mat-icon>
+          <mat-card-title>{{ 'arpi.features.android.title' | translate }}</mat-card-title>
+          <mat-card-subtitle>{{ 'arpi.features.android.subtitle' | translate }}</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <p>{{ 'arpi.features.android.description' | translate }}</p>
           <div class="text-center">
-            <p>{{ 'arpi.features.android.description' | translate }}</p>
             <img
-              id="google-play-store-qr-code"
-              class="w-100"
+              class="qr-code img-fluid"
               src="assets/android-qr-code.svg"
               alt="ARPI Android App QR Code"
+              loading="lazy"
             />
             <br />
             <a
               href="https://play.google.com/store/apps/details?id=com.arpi.webapplication"
-              target="google-play"
+              target="_blank"
+              rel="noopener noreferrer"
             >
               <img
+                class="store-badge img-fluid"
                 src="assets/google-play-badge.svg"
                 alt="Get it on Google Play"
-                class="img-fluid my-2"
+                loading="lazy"
               />
             </a>
           </div>
         </mat-card-content>
-        <mat-divider></mat-divider>
         <mat-card-actions align="end">
           <a
             mat-button
             color="primary"
             href="https://play.google.com/store/apps/details?id=com.arpi.webapplication"
-            target="google-play"
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            {{ 'arpi.action.open' | translate }}
-            <mat-icon fontSet="material-symbols-outlined" iconPositionEnd aria-hidden="true"
-              >open_in_new</mat-icon
-            >
+            {{ 'arpi.features.android.open' | translate }}
+            <mat-icon fontSet="material-symbols-outlined" iconPositionEnd aria-hidden="true">
+              open_in_new
+            </mat-icon>
           </a>
         </mat-card-actions>
       </mat-card>
 
-      <mat-card class="col-12 col-md-12 col-lg-4">
-        <mat-card-content class="h-100">
+      <mat-card class="col-12 col-md-4 platform-card">
+        <mat-card-header>
+          <mat-icon
+            mat-card-avatar
+            class="card-title-icon"
+            color="primary"
+            fontSet="material-symbols-outlined"
+            aria-hidden="true"
+          >
+            play_circle
+          </mat-icon>
+          <mat-card-title>{{ 'arpi.features.demo.title' | translate }}</mat-card-title>
+          <mat-card-subtitle>{{ 'arpi.features.demo.subtitle' | translate }}</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <p>{{ 'arpi.features.demo.description' | translate }}</p>
           <div class="text-center">
-            <a href="https://demo.arpi-security.info/" target="demo">
-              <img src="assets/demo.png" class="demo-image w-100" alt="ARPI Demo" />
-            </a>
+            <img class="platform-image img-fluid" src="assets/demo.png" alt="" loading="lazy" />
           </div>
-          <p class="text-center">
-            {{ 'arpi.features.demo.description' | translate }}
-          </p>
         </mat-card-content>
-        <mat-divider></mat-divider>
         <mat-card-actions align="end">
-          <a mat-button color="primary" href="https://demo.arpi-security.info/" target="_blank">
-            {{ 'arpi.action.open' | translate }}
-            <mat-icon fontSet="material-symbols-outlined" iconPositionEnd aria-hidden="true"
-              >open_in_new</mat-icon
-            >
+          <a
+            mat-button
+            color="primary"
+            href="https://demo.arpi-security.info/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {{ 'arpi.features.demo.link' | translate }}
+            <mat-icon fontSet="material-symbols-outlined" iconPositionEnd aria-hidden="true">
+              open_in_new
+            </mat-icon>
           </a>
         </mat-card-actions>
       </mat-card>
